@@ -46,6 +46,16 @@
   @keyframes loadBar{ 0%{width:0} 100%{width:100%} }
   .splash-version{ position:absolute;bottom:30px;color:rgba(255,255,255,.7);font-size:11px; }
 
+  /* ============ CHAMP MOT DE PASSE AVEC BOUTON ŒIL ============ */
+  .pwd-wrap { position:relative; width:100%; }
+  .pwd-wrap input { width:100%; padding-right:44px !important; }
+  .btn-eye {
+    position:absolute; right:6px; top:50%; transform:translateY(-50%);
+    background:transparent; border:none; font-size:18px;
+    cursor:pointer; padding:4px 6px; color:#4b5563; line-height:1;
+  }
+  .btn-eye:hover { color:#1e3a5f; }
+
   /* ============ ÉCRAN 2 : CONNEXION ============ */
   #login-screen{
     position:fixed;top:0;left:0;width:100%;height:100%;
@@ -100,7 +110,7 @@
   body.dark-mode table.pointage td.nom-cell, body.dark-mode .cell-info.blanc, body.dark-mode table.resume td.valeur { background:#1f2937;color:#f9fafb; }
   body.dark-mode table.pointage td.tache-cell { background:#374151;color:#f3f4f6; }
   body.dark-mode .obs-zone { background:#1f2937;border-color:#4b5563; }
-  body.dark-mode .totaux div { background:#1f2937;color:#f6ad55;border:1px solid #374151; }
+  body.dark-mode .btn-eye { color:#d1d5db; }
 
   /* ============ STYLES DE L'APP ============ */
   .container { max-width:1150px;margin:auto;background:#fff; }
@@ -121,17 +131,22 @@
   .page { display:none; }
   .page.active { display:block; }
 
-  /* ============ SCEAUX (PAYÉ CASH & MAISON) ============ */
+  /* ============ SCEAUX (PAYÉ CASH & MAISON) + IMPORTATION ============ */
   .stamps-toolbar {
     margin-top:10px;padding:10px 12px;background:#fffbeb;border:2px solid #d97706;border-radius:6px;
     display:flex;gap:8px;flex-wrap:wrap;align-items:center;
   }
-  .stamps-toolbar h4 { font-size:12px;color:#92400e;margin-right:6px; }
-  .stamps-toolbar input { padding:6px 8px;border:1px solid #d97706;border-radius:4px;font-size:12px;min-width:190px; }
+  .stamps-toolbar h4 { font-size:12px;color:#92400e;margin-right:4px; }
+  .stamps-toolbar input[type="text"] { padding:6px 8px;border:1px solid #d97706;border-radius:4px;font-size:12px;min-width:170px; }
+  .stamp-item-card {
+    display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #f59e0b;
+    padding:4px 8px;border-radius:6px;
+  }
+  .stamp-thumb { width:34px;height:34px;object-fit:contain;border:1px solid #ddd;border-radius:4px;background:#fff; }
 
   .fiche-zone { position:relative; }
   .stamps-overlay {
-    display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;
+    display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;align-items:center;
     margin-top:12px;padding:8px 4px;
   }
   .sceau {
@@ -147,6 +162,18 @@
     text-align:center;
     line-height:1.15;
     user-select:none;
+  }
+  .sceau.has-img {
+    border:none !important;
+    background:transparent !important;
+    padding:0 !important;
+    transform:rotate(-6deg);
+  }
+  .sceau.has-img img {
+    max-width:140px;
+    max-height:95px;
+    object-fit:contain;
+    display:block;
   }
   .sceau.actif { display:inline-block; }
   .sceau-cash { color:#008000;font-size:16px; }
@@ -288,7 +315,7 @@
   <div class="splash-title">CHANTIER</div>
   <div class="splash-sub">GESTION DE CHANTIER · BTP</div>
   <div class="splash-loader"><div class="splash-loader-bar"></div></div>
-  <div class="splash-version">Version 1.3.0</div>
+  <div class="splash-version">Version 1.4.0</div>
 </div>
 
 <div id="login-screen" class="hidden">
@@ -296,7 +323,10 @@
     <div class="login-logo"><img src="icon-512.png" alt="Chantier"></div>
     <h2>🏗️ Gestion Chantier</h2>
     <p class="sub">Entrez votre mot de passe pour continuer</p>
-    <input type="password" id="login-password" class="login-input" placeholder="••••••" maxlength="30" autocomplete="off">
+    <div class="pwd-wrap">
+      <input type="password" id="login-password" class="login-input" placeholder="••••••" maxlength="30" autocomplete="off">
+      <button type="button" class="btn-eye" onclick="toggleEye('login-password', this)" title="Afficher / masquer">👁️</button>
+    </div>
     <button class="login-btn" onclick="verifierMotDePasse()">🔓 Se connecter</button>
     <div class="login-links">
       <button type="button" class="login-link-btn" onclick="ouvrirModalChangerMotDePasse(true)">🔑 Changer mot de passe</button>
@@ -334,12 +364,26 @@
     <button class="btn-logout" onclick="deconnecter()" title="Déconnexion">🔓</button>
   </div>
 
-  <!-- SCEAUX PAYÉ CASH & MAISON -->
+  <!-- SCEAUX PAYÉ CASH & MAISON AVEC IMPORTATION & STOCKAGE PERMANENT -->
   <div class="stamps-toolbar no-print">
     <h4>🔖 Sceaux :</h4>
-    <button type="button" class="btn vert" id="btnSceauCash" onclick="toggleSceauCash()">✅ SCEAU PAYÉ CASH</button>
-    <button type="button" class="btn bleu" id="btnSceauMaison" onclick="toggleSceauMaison()">🏛️ SCEAU MAISON</button>
-    <input type="text" id="sceauMaisonTexte" placeholder="Nom maison / chantier (ex: DEMPI MOVING-ABI)" oninput="sauverSceauMaisonTexte()">
+    <div class="stamp-item-card">
+      <button type="button" class="btn vert small" id="btnSceauCash" onclick="toggleSceauCash()">✅ PAYÉ CASH</button>
+      <input type="file" id="importSceauCash" accept="image/*" style="display:none;" onchange="importerImageSceau('cash', this)">
+      <button type="button" class="btn bleu small" onclick="$('importSceauCash').click()">📁 Importer</button>
+      <img id="previewSceauCash" class="stamp-thumb" style="display:none;" alt="Sceau Cash">
+      <button type="button" class="btn rouge small" id="delSceauCash" style="display:none;" onclick="supprimerImageSceau('cash')" title="Supprimer l'image">✕</button>
+    </div>
+
+    <div class="stamp-item-card">
+      <button type="button" class="btn bleu small" id="btnSceauMaison" onclick="toggleSceauMaison()">🏛️ MAISON</button>
+      <input type="file" id="importSceauMaison" accept="image/*" style="display:none;" onchange="importerImageSceau('maison', this)">
+      <button type="button" class="btn bleu small" onclick="$('importSceauMaison').click()">📁 Importer</button>
+      <img id="previewSceauMaison" class="stamp-thumb" style="display:none;" alt="Sceau Maison">
+      <button type="button" class="btn rouge small" id="delSceauMaison" style="display:none;" onclick="supprimerImageSceau('maison')" title="Supprimer l'image">✕</button>
+    </div>
+
+    <input type="text" id="sceauMaisonTexte" placeholder="Nom maison (si pas d'image)" oninput="sauverSceauMaisonTexte()">
   </div>
 
   <!-- OPTIONS D'IMPRESSION (24 POLICES & TAILLE 10-24) -->
@@ -410,8 +454,8 @@
         <div class="obs-titre">OBSERVATION</div>
         <div class="obs-zone"><textarea id="observation" placeholder="Saisir une observation..."></textarea></div>
         <div class="stamps-overlay">
-          <div class="sceau sceau-cash" data-sceau="cash">PAYÉ CASH<small>RÈGLEMENT COMPTANT</small></div>
-          <div class="sceau sceau-maison" data-sceau="maison"><span class="sceau-maison-lbl">SCEAU MAISON</span><small>DIRECTION CHANTIER</small></div>
+          <div class="sceau sceau-cash" data-sceau="cash"></div>
+          <div class="sceau sceau-maison" data-sceau="maison"></div>
         </div>
         <div class="actions-bar no-print">
           <button class="btn bleu" onclick="ouvrirOptionsImpressionPDF()">🖨️ PDF / Options d'impression</button>
@@ -507,8 +551,8 @@
         <div class="obs-titre">OBSERVATION</div>
         <div class="obs-zone"><textarea id="fObservation"></textarea></div>
         <div class="stamps-overlay">
-          <div class="sceau sceau-cash" data-sceau="cash">PAYÉ CASH<small>RÈGLEMENT COMPTANT</small></div>
-          <div class="sceau sceau-maison" data-sceau="maison"><span class="sceau-maison-lbl">SCEAU MAISON</span><small>DIRECTION CHANTIER</small></div>
+          <div class="sceau sceau-cash" data-sceau="cash"></div>
+          <div class="sceau sceau-maison" data-sceau="maison"></div>
         </div>
         <div class="actions-bar no-print">
           <button class="btn bleu" onclick="ouvrirOptionsImpressionPDF()">🖨️ PDF / Options d'impression</button>
@@ -584,8 +628,8 @@
         <div class="obs-titre">OBSERVATION</div>
         <div class="obs-zone"><textarea id="sObservation"></textarea></div>
         <div class="stamps-overlay">
-          <div class="sceau sceau-cash" data-sceau="cash">PAYÉ CASH<small>RÈGLEMENT COMPTANT</small></div>
-          <div class="sceau sceau-maison" data-sceau="maison"><span class="sceau-maison-lbl">SCEAU MAISON</span><small>DIRECTION CHANTIER</small></div>
+          <div class="sceau sceau-cash" data-sceau="cash"></div>
+          <div class="sceau sceau-maison" data-sceau="maison"></div>
         </div>
         <div class="actions-bar no-print">
           <button class="btn bleu" onclick="ouvrirOptionsImpressionPDF()">🖨️ PDF / Options d'impression</button>
@@ -645,6 +689,19 @@
 <div class="modal" id="modal"><div class="modal-content" id="modalContent"></div></div>
 
 <script>
+/* ============ BOUTON ŒIL (AFFICHER / MASQUER MOT DE PASSE) ============ */
+function toggleEye(inputId, btn) {
+  var inp = $(inputId);
+  if (!inp) return;
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    btn.textContent = '🙈';
+  } else {
+    inp.type = 'password';
+    btn.textContent = '👁️';
+  }
+}
+
 /* ============ 24 POLICES D'IMPRESSION ============ */
 var POLICES_24 = [
   { nom: 'Arial', css: 'Arial, sans-serif' },
@@ -690,7 +747,6 @@ function initOptionsImpression() {
   $('printSizeRange').value = String(savedSize);
   appliquerOptionsImpression();
 }
-
 function appliquerOptionsImpression() {
   var idx = parseInt($('printFontSelect').value, 10) || 0;
   var size = Math.min(24, Math.max(10, parseInt($('printSizeRange').value, 10) || 13));
@@ -703,18 +759,12 @@ function appliquerOptionsImpression() {
   localStorage.setItem('chantier_print_font_idx', String(idx));
   localStorage.setItem('chantier_print_size', String(size));
 }
-
 function resetOptionsImpression() {
   localStorage.setItem('chantier_print_font_idx', '0');
   localStorage.setItem('chantier_print_size', '13');
   initOptionsImpression();
 }
-
-function imprimerAvecOptions() {
-  appliquerOptionsImpression();
-  window.print();
-}
-
+function imprimerAvecOptions() { appliquerOptionsImpression(); window.print(); }
 function ouvrirOptionsImpressionPDF() {
   var idx = parseInt(localStorage.getItem('chantier_print_font_idx') || '0', 10);
   var size = Math.min(24, Math.max(10, parseInt(localStorage.getItem('chantier_print_size') || '13', 10)));
@@ -740,13 +790,47 @@ function validerEtImprimerPDF() {
   setTimeout(function(){ window.print(); }, 150);
 }
 
-/* ============ SCEAUX (PAYÉ CASH & MAISON) ============ */
+/* ============ STOCKAGE & IMPORTATION DES SCEAUX (PAYÉ CASH & MAISON) ============ */
 var sceauCashActif = localStorage.getItem('chantier_sceau_cash') === '1';
 var sceauMaisonActif = localStorage.getItem('chantier_sceau_maison') === '1';
 var sceauMaisonTexte = localStorage.getItem('chantier_sceau_maison_txt') || 'SCEAU MAISON';
+var sceauCashImg = localStorage.getItem('chantier_sceau_cash_img') || '';
+var sceauMaisonImg = localStorage.getItem('chantier_sceau_maison_img') || '';
 
 function initSceaux() {
   if ($('sceauMaisonTexte')) $('sceauMaisonTexte').value = sceauMaisonTexte;
+  rendreSceaux();
+}
+function importerImageSceau(type, inputEl) {
+  var file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var dataUrl = e.target.result;
+    if (type === 'cash') {
+      sceauCashImg = dataUrl;
+      localStorage.setItem('chantier_sceau_cash_img', dataUrl);
+      sceauCashActif = true;
+      localStorage.setItem('chantier_sceau_cash', '1');
+    } else {
+      sceauMaisonImg = dataUrl;
+      localStorage.setItem('chantier_sceau_maison_img', dataUrl);
+      sceauMaisonActif = true;
+      localStorage.setItem('chantier_sceau_maison', '1');
+    }
+    rendreSceaux();
+    inputEl.value = '';
+  };
+  reader.readAsDataURL(file);
+}
+function supprimerImageSceau(type) {
+  if (type === 'cash') {
+    sceauCashImg = '';
+    localStorage.removeItem('chantier_sceau_cash_img');
+  } else {
+    sceauMaisonImg = '';
+    localStorage.removeItem('chantier_sceau_maison_img');
+  }
   rendreSceaux();
 }
 function toggleSceauCash() {
@@ -765,14 +849,28 @@ function sauverSceauMaisonTexte() {
   rendreSceaux();
 }
 function rendreSceaux() {
-  document.querySelectorAll('.sceau[data-sceau="cash"]').forEach(function(el){ el.classList.toggle('actif', sceauCashActif); });
+  if ($('previewSceauCash')) {
+    $('previewSceauCash').src = sceauCashImg;
+    $('previewSceauCash').style.display = sceauCashImg ? 'inline-block' : 'none';
+    $('delSceauCash').style.display = sceauCashImg ? 'inline-block' : 'none';
+  }
+  if ($('previewSceauMaison')) {
+    $('previewSceauMaison').src = sceauMaisonImg;
+    $('previewSceauMaison').style.display = sceauMaisonImg ? 'inline-block' : 'none';
+    $('delSceauMaison').style.display = sceauMaisonImg ? 'inline-block' : 'none';
+  }
+  document.querySelectorAll('.sceau[data-sceau="cash"]').forEach(function(el){
+    el.classList.toggle('actif', sceauCashActif);
+    el.classList.toggle('has-img', !!sceauCashImg);
+    el.innerHTML = sceauCashImg ? '<img src="'+sceauCashImg+'" alt="Payé Cash">' : 'PAYÉ CASH<small>RÈGLEMENT COMPTANT</small>';
+  });
   document.querySelectorAll('.sceau[data-sceau="maison"]').forEach(function(el){
     el.classList.toggle('actif', sceauMaisonActif);
-    var lbl = el.querySelector('.sceau-maison-lbl');
-    if (lbl) lbl.textContent = sceauMaisonTexte;
+    el.classList.toggle('has-img', !!sceauMaisonImg);
+    el.innerHTML = sceauMaisonImg ? '<img src="'+sceauMaisonImg+'" alt="Sceau Maison">' : sceauMaisonTexte+'<small>DIRECTION CHANTIER</small>';
   });
-  if ($('btnSceauCash')) $('btnSceauCash').style.opacity = sceauCashActif ? '1' : '0.65';
-  if ($('btnSceauMaison')) $('btnSceauMaison').style.opacity = sceauMaisonActif ? '1' : '0.65';
+  if ($('btnSceauCash')) $('btnSceauCash').style.opacity = sceauCashActif ? '1' : '0.6';
+  if ($('btnSceauMaison')) $('btnSceauMaison').style.opacity = sceauMaisonActif ? '1' : '0.6';
 }
 
 /* ============ AUTH, CHANGER & MOT DE PASSE OUBLIÉ ============ */
@@ -798,12 +896,13 @@ function sessionActive(){ return localStorage.getItem(CLE_SESSION)==='active' ||
 
 function ouvrirModalChangerMotDePasse(depuisLogin){
   fermerMenuDrawer();
-  var ancienChamp = depuisLogin ? '' : '<label>Ancien mot de passe</label><input type="password" id="secOld">';
+  var ancienChamp = depuisLogin ? '' :
+    '<label>Ancien mot de passe</label><div class="pwd-wrap"><input type="password" id="secOld"><button type="button" class="btn-eye" onclick="toggleEye(\'secOld\',this)">👁️</button></div>';
   $('modalContent').innerHTML =
     '<h3>🔑 Changer le mot de passe</h3>' +
     ancienChamp +
-    '<label>Nouveau mot de passe (min. 4 caractères)</label><input type="password" id="secNew">' +
-    '<label>Confirmer le nouveau mot de passe</label><input type="password" id="secConfirm">' +
+    '<label>Nouveau mot de passe (min. 4 caractères)</label><div class="pwd-wrap"><input type="password" id="secNew"><button type="button" class="btn-eye" onclick="toggleEye(\'secNew\',this)">👁️</button></div>' +
+    '<label>Confirmer le nouveau mot de passe</label><div class="pwd-wrap"><input type="password" id="secConfirm"><button type="button" class="btn-eye" onclick="toggleEye(\'secConfirm\',this)">👁️</button></div>' +
     '<div style="margin-top:12px;display:flex;gap:8px;">' +
       '<button class="btn vert full" onclick="validerChangementMotDePasse('+(depuisLogin?'true':'false')+')">💾 Enregistrer</button>' +
       '<button class="btn gris" onclick="fermerModal()">Annuler</button>' +
@@ -812,8 +911,7 @@ function ouvrirModalChangerMotDePasse(depuisLogin){
 }
 function validerChangementMotDePasse(depuisLogin){
   if(!depuisLogin){
-    var o = $('secOld').value;
-    if(o !== obtenirMotDePasse()){ alert('Ancien mot de passe incorrect'); return; }
+    if($('secOld').value !== obtenirMotDePasse()){ alert('Ancien mot de passe incorrect'); return; }
   }
   var n = $('secNew').value.trim(), c = $('secConfirm').value.trim();
   if(n.length < 4){ alert('Minimum 4 caractères'); return; }
@@ -826,10 +924,10 @@ function ouvrirModalMotDePasseOublie(){
   fermerMenuDrawer();
   $('modalContent').innerHTML =
     '<h3>❓ Mot de passe oublié</h3>' +
-    '<p style="font-size:12px;line-height:1.5;margin-bottom:10px;">Vous pouvez réinitialiser le mot de passe local vers le mot de passe par défaut (<b>chantier2026</b>) ou définir un nouveau mot de passe immédiatement.</p>' +
-    '<label>Nouveau mot de passe (optionnel)</label><input type="password" id="resetPassInput" placeholder="Laissez vide pour chantier2026">' +
+    '<p style="font-size:12px;line-height:1.5;margin-bottom:10px;">Réinitialisez vers <b>chantier2026</b> ou saisissez un nouveau mot de passe.</p>' +
+    '<label>Nouveau mot de passe (optionnel)</label><div class="pwd-wrap"><input type="password" id="resetPassInput" placeholder="Vide = chantier2026"><button type="button" class="btn-eye" onclick="toggleEye(\'resetPassInput\',this)">👁️</button></div>' +
     '<div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">' +
-      '<button class="btn orange full" onclick="reinitialiserMotDePasse()">🔄 Réinitialiser le mot de passe</button>' +
+      '<button class="btn orange full" onclick="reinitialiserMotDePasse()">🔄 Réinitialiser</button>' +
       '<button class="btn gris full" onclick="fermerModal()">Annuler</button>' +
     '</div>';
   $('modal').classList.add('active');
@@ -881,7 +979,6 @@ function setCouleurSignature(cible, couleur, btnEl) {
   }
   if (btnEl) btnEl.classList.add('active');
 }
-
 var sigCanvasF=null, sigCtxF=null, sigDrawingF=false, sigHasDataF=false;
 function initSignatureF(){
   sigCanvasF=$('sigCanvasF'); if(!sigCanvasF) return;
@@ -936,10 +1033,10 @@ function ouvrirModalArchives(){fermerMenuDrawer();var jA=journaliers.filter(func
 function restaurerJ(id){var x=journaliers.find(function(i){return i.id===id;});if(x){x.archive=false;sauverTout();remplirSelectJournalier();renderListe();ouvrirModalArchives();}}
 function restaurerF(id){var x=fournisseurs.find(function(i){return i.id===id;});if(x){x.archive=false;sauverTout();remplirSelectFournisseur();renderListeF();ouvrirModalArchives();}}
 function restaurerS(id){var x=stocks.find(function(i){return i.id===id;});if(x){x.archive=false;sauverTout();remplirSelectProduit();renderDepot();ouvrirModalArchives();}}
-function ouvrirModalTutoriel(){fermerMenuDrawer();$('modalContent').innerHTML='<h3>📖 Tutoriel</h3><p style="font-size:12px;line-height:1.6;">• <b>Sceaux :</b> Activez SCEAU PAYÉ CASH et/ou SCEAU MAISON.<br>• <b>Impression PDF :</b> 24 polices et taille jusqu\'à 24 px.<br>• <b>Sécurité :</b> Changez ou réinitialisez votre mot de passe.</p><button class="btn vert full" style="margin-top:12px;" onclick="fermerModal()">OK</button>';$('modal').classList.add('active');}
-function exporterSauvegardeJSON(){fermerMenuDrawer();var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf('ch_')===0||k===CLE_PASS))d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='chantier_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();}
+function ouvrirModalTutoriel(){fermerMenuDrawer();$('modalContent').innerHTML='<h3>📖 Tutoriel</h3><p style="font-size:12px;line-height:1.6;">• <b>Sceaux :</b> Importez vos propres images PNG/JPG pour <b>PAYÉ CASH</b> et <b>SCEAU MAISON</b> (stockées dans le navigateur).<br>• <b>Bouton œil :</b> Affiche ou masque vos mots de passe.<br>• <b>Impression PDF :</b> 24 polices et taille jusqu\'à 24 px.</p><button class="btn vert full" style="margin-top:12px;" onclick="fermerModal()">OK</button>';$('modal').classList.add('active');}
+function exporterSauvegardeJSON(){fermerMenuDrawer();var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf('ch_')===0||k===CLE_PASS||k.indexOf('chantier_sceau')===0))d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='chantier_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();}
 
-/* ============ ACOMPTES AVEC COULEUR SIGNATURE ============ */
+/* ============ ACOMPTES ============ */
 var sigCanvasA=null, sigCtxA=null, sigDrawingA=false, sigHasDataA=false;
 function ouvrirModalAcomptes(){
   var jid=parseInt($('selectJournalier').value), j=journaliers.find(function(x){return x.id===jid;});

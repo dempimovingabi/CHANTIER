@@ -10,6 +10,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
+  :root {
+    --print-font: Arial, sans-serif;
+    --print-size: 13px;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: Arial, sans-serif; background:#fff; padding:10px; font-size:13px; }
 
@@ -60,9 +64,7 @@
     width:0;height:100%;background:#f6ad55;border-radius:2px;
     animation:loadBar 2.5s ease-in-out .5s forwards;
   }
-  @keyframes loadBar{
-    0%{width:0}100%{width:100%}
-  }
+  @keyframes loadBar{ 0%{width:0} 100%{width:100%} }
   .splash-version{
     position:absolute;bottom:30px;color:rgba(255,255,255,.7);
     font-size:11px;animation:fadeInUp .8s ease-out 1.8s both;
@@ -99,19 +101,9 @@
     font-size:16px;text-align:center;letter-spacing:3px;
     transition:all .2s;background:#fafafa;
   }
-  .login-input:focus{
-    outline:none;border-color:#f6ad55;background:#fff;
-    box-shadow:0 0 0 4px rgba(246,173,85,.15);
-  }
-  .login-input.error{
-    border-color:#ef4444;background:#fef2f2;
-    animation:shake .4s ease;
-  }
-  @keyframes shake{
-    0%,100%{transform:translateX(0)}
-    25%{transform:translateX(-8px)}
-    75%{transform:translateX(8px)}
-  }
+  .login-input:focus{ outline:none;border-color:#f6ad55;background:#fff;box-shadow:0 0 0 4px rgba(246,173,85,.15); }
+  .login-input.error{ border-color:#ef4444;background:#fef2f2;animation:shake .4s ease; }
+  @keyframes shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
   .login-btn{
     width:100%;padding:14px;margin-top:15px;
     background:linear-gradient(135deg,#1e3a5f,#2c5282);
@@ -178,11 +170,14 @@
   body.dark-mode { background:#121826; color:#e5e7eb; }
   body.dark-mode .container { background:#121826; }
   body.dark-mode .form-box,
-  body.dark-mode .modal-content { background:#1f2937; color:#f3f4f6; border-color:#374151; }
+  body.dark-mode .modal-content,
+  body.dark-mode .print-options-box { background:#1f2937; color:#f3f4f6; border-color:#374151; }
   body.dark-mode .form-box h3,
-  body.dark-mode .modal-content h3 { color:#f6ad55; }
+  body.dark-mode .modal-content h3,
+  body.dark-mode .print-options-box h4 { color:#f6ad55; }
   body.dark-mode .form-grid label,
-  body.dark-mode .modal-content label { color:#d1d5db; }
+  body.dark-mode .modal-content label,
+  body.dark-mode .print-options-box label { color:#d1d5db; }
   body.dark-mode input,
   body.dark-mode select,
   body.dark-mode textarea {
@@ -286,6 +281,19 @@
   .btn.full { width:100%; }
   .actions-bar { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
 
+  /* ============ OPTIONS D'IMPRESSION (24 POLICES & TAILLE JUSQU'À 24) ============ */
+  .print-options-box {
+    margin-top:10px; padding:10px 12px;
+    background:#edf2f7; border:2px solid #1e3a5f; border-radius:6px;
+  }
+  .print-options-box h4 { font-size:12px; color:#1e3a5f; margin-bottom:8px; }
+  .print-options-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; align-items:end;
+  }
+  .print-options-grid label { font-size:11px; font-weight:bold; display:block; margin-bottom:3px; }
+  .print-options-grid select, .print-options-grid input[type="range"] { width:100%; }
+  .print-preview-badge { font-size:11px; font-weight:bold; color:#1e3a5f; margin-top:6px; }
+
   table.liste { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
   table.liste th { background:#1e3a5f; color:#fff; padding:6px; border:1px solid #999; font-size:11px; }
   table.liste td { border:1px solid #ccc; padding:5px 6px; text-align:left; }
@@ -314,8 +322,18 @@
   .search-bar { display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; }
   .search-bar input { flex:1; padding:8px; border:2px solid #000; border-radius:4px; font-size:13px; min-width:150px; }
 
+  /* ============ SIGNATURE & COULEURS ============ */
   .signature-container { margin-top:15px; padding:12px; background:#f9fafb; border:2px dashed #1e3a5f; border-radius:8px; }
   .signature-container label { display:block; font-size:12px; font-weight:bold; color:#1e3a5f; margin-bottom:8px; }
+  .sig-colors-bar {
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;
+  }
+  .sig-swatch {
+    width:26px; height:26px; border-radius:50%; border:2px solid #fff;
+    box-shadow:0 0 0 1px #333; cursor:pointer;
+  }
+  .sig-swatch.active { transform:scale(1.15); box-shadow:0 0 0 2px #f6ad55; }
+  .sig-color-picker { width:40px !important; height:30px !important; padding:0 !important; border:none !important; cursor:pointer; background:transparent !important; }
   .signature-canvas-wrapper { position:relative; background:#fff; border:2px solid #1e3a5f; border-radius:6px; overflow:hidden; touch-action:none; }
   .signature-canvas { display:block; width:100%; height:150px; cursor:crosshair; touch-action:none; }
   .signature-placeholder { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#cbd5e0; font-size:14px; pointer-events:none; font-style:italic; }
@@ -323,13 +341,40 @@
   .signature-actions { display:flex; gap:8px; margin-top:8px; }
   .signature-actions .btn { flex:1; }
   .sig-thumb { display:inline-block; width:60px; height:30px; background:#fff; border:1px solid #999; border-radius:3px; vertical-align:middle; margin-left:5px; object-fit:contain; }
-  .signature-display { margin-top:10px; padding:8px; background:#fff; border:2px solid #00a000; border-radius:6px; text-align:center; }
-  .signature-display img { max-width:200px; max-height:80px; border:1px solid #ccc; background:#fff; border-radius:4px; }
-  .signature-display .label { font-size:11px; color:#22543d; font-weight:bold; margin-bottom:5px; }
+
+  /* Application des options d'impression */
+  body.print-styled #zoneFiche,
+  body.print-styled #zoneFicheF,
+  body.print-styled #zoneFicheS,
+  body.print-styled #zoneRapport,
+  body.print-styled #zoneRapportF,
+  body.print-styled #zoneRapportS,
+  body.print-styled #zoneReleve,
+  body.print-styled #zoneReleveF {
+    font-family: var(--print-font) !important;
+    font-size: var(--print-size) !important;
+  }
+  body.print-styled #zoneFiche td, body.print-styled #zoneFiche th,
+  body.print-styled #zoneFicheF td, body.print-styled #zoneFicheF th,
+  body.print-styled #zoneFicheS td, body.print-styled #zoneFicheS th,
+  body.print-styled #zoneRapport td, body.print-styled #zoneRapport th,
+  body.print-styled #zoneRapportF td, body.print-styled #zoneRapportF th,
+  body.print-styled #zoneRapportS td, body.print-styled #zoneRapportS th {
+    font-family: var(--print-font) !important;
+    font-size: var(--print-size) !important;
+  }
 
   @media print {
-    body { background:#fff; padding:0; }
-    .no-print, .menu-principal, .sous-menu, .form-box, .actions-bar, .search-bar { display:none !important; }
+    body { background:#fff; padding:0; font-family: var(--print-font) !important; font-size: var(--print-size) !important; }
+    .no-print, .menu-principal, .sous-menu, .form-box, .actions-bar, .search-bar, .print-options-box { display:none !important; }
+    #zoneFiche, #zoneFicheF, #zoneFicheS, #zoneRapport, #zoneRapportF, #zoneRapportS, #zoneReleve, #zoneReleveF {
+      font-family: var(--print-font) !important;
+      font-size: var(--print-size) !important;
+    }
+    #zoneFiche td, #zoneFiche th, #zoneFicheF td, #zoneFicheF th, #zoneFicheS td, #zoneFicheS th {
+      font-family: var(--print-font) !important;
+      font-size: var(--print-size) !important;
+    }
   }
 </style>
 </head>
@@ -340,7 +385,7 @@
   <div class="splash-title">CHANTIER</div>
   <div class="splash-sub">GESTION DE CHANTIER · BTP</div>
   <div class="splash-loader"><div class="splash-loader-bar"></div></div>
-  <div class="splash-version">Version 1.1.0</div>
+  <div class="splash-version">Version 1.2.0</div>
 </div>
 
 <div id="login-screen" class="hidden">
@@ -355,10 +400,7 @@
       <input type="checkbox" id="login-remember" checked>
       <label for="login-remember">Rester connecté sur cet appareil</label>
     </div>
-    <div class="login-hint">
-      💡 Mot de passe par défaut : <strong>chantier2026</strong><br>
-      <small>(Modifiable dans Sécurité)</small>
-    </div>
+    <div class="login-hint">💡 Mot de passe par défaut : <strong>chantier2026</strong></div>
   </div>
 </div>
 
@@ -383,6 +425,26 @@
       </select>
     </div>
     <button class="btn-logout" onclick="deconnecter()" title="Déconnexion">🔓</button>
+  </div>
+
+  <!-- BARRE GLOBALE D'OPTIONS D'IMPRESSION (24 POLICES & TAILLE JUSQU'À 24) -->
+  <div class="print-options-box no-print">
+    <h4>🖨️ Options d'impression (24 polices · Taille 10 à 24)</h4>
+    <div class="print-options-grid">
+      <div>
+        <label for="printFontSelect">Police d'impression (24)</label>
+        <select id="printFontSelect" onchange="appliquerOptionsImpression()"></select>
+      </div>
+      <div>
+        <label for="printSizeRange">Taille de police : <span id="printSizeVal">13</span> px</label>
+        <input type="range" id="printSizeRange" min="10" max="24" value="13" oninput="appliquerOptionsImpression()">
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn bleu full" onclick="window.print()">🖨️ Imprimer / PDF</button>
+        <button class="btn gris" onclick="resetOptionsImpression()">↺</button>
+      </div>
+    </div>
+    <div class="print-preview-badge" id="printPreviewBadge">Aperçu actif : Arial · 13px</div>
   </div>
 
   <div id="appJournaliers" class="app-section active">
@@ -417,11 +479,8 @@
           </div>
           <div><label>Année</label><input type="number" id="pAnnee" value="2026" onchange="chargerFiche()"></div>
           <div><label>Montant / jour (<span class="lbl-devise">FC</span>)</label><input type="number" id="pMontantJour" value="5000" min="0" step="100" onchange="sauverMontantJour()"></div>
-          <div style="display:flex;align-items:flex-end;">
-            <button class="btn vert full" onclick="sauverMontantJour()">💾 Sauver tarif</button>
-          </div>
+          <div style="display:flex;align-items:flex-end;"><button class="btn vert full" onclick="sauverMontantJour()">💾 Sauver tarif</button></div>
         </div>
-        <div style="font-size:11px;color:#666;margin-top:6px;">Saisie : <b>1</b> = jour complet · <b>0,5</b> = demi-journée · <b>0</b> = absent</div>
         <div id="msgF" class="msg"></div>
       </div>
 
@@ -431,11 +490,7 @@
         <div class="ligne-info"><div class="cell-info bleu">Nom complet</div><div class="cell-info bleu">Tâche</div></div>
         <div class="ligne-info"><div class="cell-info blanc" id="infoNom">—</div><div class="cell-info blanc" id="infoTache">—</div></div>
         <div class="section-titre">2. POINTAGE DU MOIS</div>
-        <div class="scroll-x">
-          <table class="pointage" id="tablePointage">
-            <thead id="theadPointage"></thead><tbody id="corpsPointage"></tbody><tfoot id="tfootPointage"></tfoot>
-          </table>
-        </div>
+        <div class="scroll-x"><table class="pointage" id="tablePointage"><thead id="theadPointage"></thead><tbody id="corpsPointage"></tbody><tfoot id="tfootPointage"></tfoot></table></div>
         <div class="section-titre">3. RÉSUMÉ FINANCIER DU MOIS</div>
         <table class="resume">
           <tr class="montant"><td class="label">MONTANT DU MOIS</td><td class="valeur" id="resumeMontant">0</td></tr>
@@ -459,34 +514,24 @@
       <div class="form-box no-print">
         <h3>➕ Ajouter un nouveau journalier</h3>
         <div class="form-grid">
-          <div><label>Nom complet</label><input id="pNom" placeholder="Nom et prénom"></div>
-          <div><label>Tâche</label><input id="pTache" placeholder="Ex: Maçonnerie"></div>
-          <div><label>Téléphone</label><input type="tel" id="pTel" placeholder="+243 ..."></div>
-          <div><label>Montant / jour</label><input type="number" id="pMontantInit" value="5000" min="0" step="100"></div>
+          <div><label>Nom complet</label><input id="pNom"></div>
+          <div><label>Tâche</label><input id="pTache"></div>
+          <div><label>Téléphone</label><input type="tel" id="pTel"></div>
+          <div><label>Montant / jour</label><input type="number" id="pMontantInit" value="5000"></div>
           <div style="display:flex;align-items:flex-end;"><button class="btn vert full" onclick="ajouterJournalierListe()">Ajouter</button></div>
         </div>
         <div id="msgP" class="msg"></div>
       </div>
-      <h3 style="margin:10px 0;color:#1e3a5f;">👷 Liste des journaliers</h3>
-      <div class="search-bar no-print"><input type="text" id="rechercheListe" placeholder="🔍 Rechercher par nom ou tâche..." oninput="renderListe()"></div>
-      <div class="scroll-x">
-        <table class="liste">
-          <thead><tr><th>Nom</th><th>Tâche</th><th>Téléphone</th><th>Tarif/j</th><th>Jours du mois</th><th>Montant</th><th>Acomptes</th><th>Solde mois</th><th>Arriérés</th><th>Total dû</th><th>Statut</th><th class="no-print">Actions</th></tr></thead>
-          <tbody id="corpsListe"></tbody>
-        </table>
-      </div>
-      <div class="totaux" id="totauxListe"></div>
+      <div class="search-bar no-print"><input type="text" id="rechercheListe" placeholder="🔍 Rechercher..." oninput="renderListe()"></div>
+      <div class="scroll-x"><table class="liste"><thead><tr><th>Nom</th><th>Tâche</th><th>Tél</th><th>Tarif/j</th><th>Jours</th><th>Montant</th><th>Acomptes</th><th>Solde</th><th>Arriérés</th><th>Total dû</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="corpsListe"></tbody></table></div>
     </div>
 
     <div id="j-pageReleve" class="page">
-      <div class="search-bar no-print"><input type="text" id="rechercheReleve" placeholder="🔍 Rechercher un journalier..." oninput="filtrerSelectReleve()"></div>
+      <div class="search-bar no-print"><input type="text" id="rechercheReleve" placeholder="🔍 Rechercher..." oninput="filtrerSelectReleve()"></div>
       <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
         <select id="selectReleve" onchange="afficherReleve()" style="flex:1;padding:8px;border:2px solid #000;border-radius:4px;font-weight:bold;"></select>
         <select id="rMois" onchange="afficherReleve()" style="padding:8px;border:2px solid #000;border-radius:4px;font-weight:bold;">
-          <option value="0">Janvier</option><option value="1">Février</option><option value="2">Mars</option>
-          <option value="3">Avril</option><option value="4">Mai</option><option value="5">Juin</option>
-          <option value="6">Juillet</option><option value="7">Août</option><option value="8">Septembre</option>
-          <option value="9">Octobre</option><option value="10">Novembre</option><option value="11">Décembre</option>
+          <option value="0">Janvier</option><option value="1">Février</option><option value="2">Mars</option><option value="3">Avril</option><option value="4">Mai</option><option value="5">Juin</option><option value="6">Juillet</option><option value="7">Août</option><option value="8">Septembre</option><option value="9">Octobre</option><option value="10">Novembre</option><option value="11">Décembre</option>
         </select>
         <input type="number" id="rAnnee" value="2026" onchange="afficherReleve()" style="padding:8px;border:2px solid #000;border-radius:4px;width:100px;font-weight:bold;">
       </div>
@@ -495,9 +540,7 @@
 
     <div id="j-pageRapports" class="page">
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-        <button class="btn bleu" onclick="afficherRapportJ('global')">📊 Rapport global</button>
-        <button class="btn orange" onclick="afficherRapportJ('detail')">📋 Rapport détaillé</button>
-        <button class="btn violet" onclick="afficherRapportJ('arrieres')">💰 Rapport arriérés</button>
+        <button class="btn bleu" onclick="afficherRapportJ('global')">📊 Global</button>
         <button class="btn vert" onclick="envoyerRapportWhatsAppJ()">📱 WhatsApp</button>
         <button class="btn bleu" onclick="exporterRapportWordJ()">📄 Word</button>
         <button class="btn rouge" onclick="window.print()">🖨️ PDF</button>
@@ -509,38 +552,49 @@
   <div id="appFournisseurs" class="app-section">
     <div class="sous-menu no-print">
       <button id="f-navFiche" class="active" onclick="afficherPageF('fiche')">📋 Fiche fournisseur</button>
-      <button id="f-navListe" onclick="afficherPageF('liste')">🚚 Liste des fournisseurs</button>
-      <button id="f-navReleve" onclick="afficherPageF('releve')">📅 Relevé fournisseur</button>
+      <button id="f-navListe" onclick="afficherPageF('liste')">🚚 Liste</button>
+      <button id="f-navReleve" onclick="afficherPageF('releve')">📅 Relevé</button>
       <button id="f-navRapports" onclick="afficherPageF('rapports')">📊 Rapports</button>
     </div>
 
     <div id="f-pageFiche" class="page active">
       <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-        <input type="text" id="rechercheFournisseur" placeholder="🔍 Rechercher un fournisseur..." oninput="filtrerSelectFournisseur()" style="flex:1;padding:8px;border:2px solid #000;border-radius:4px;font-size:13px;">
+        <input type="text" id="rechercheFournisseur" placeholder="🔍 Rechercher..." oninput="filtrerSelectFournisseur()" style="flex:1;padding:8px;border:2px solid #000;border-radius:4px;font-size:13px;">
       </div>
       <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
         <select id="selectFournisseur" onchange="chargerFicheF()" style="flex:1;padding:8px;border:2px solid #000;border-radius:4px;font-weight:bold;"></select>
         <button class="btn vert" onclick="ouvrirModalNouveauFournisseur()">➕ Nouveau</button>
         <button class="btn rouge" onclick="supprimerFournisseurFiche()">🗑️ Supprimer</button>
       </div>
+
       <div class="form-box no-print">
         <h3>➕ Ajouter une fourniture</h3>
         <div class="form-grid">
           <div><label>Date</label><input type="date" id="fDate"></div>
-          <div><label>Produit</label><input type="text" id="fProduit" placeholder="Ex: Ciment"></div>
+          <div><label>Produit</label><input type="text" id="fProduit"></div>
           <div><label>Unité</label><select id="fUnite"><option>Pièce</option><option>Sac</option><option>Kg</option><option>m³</option><option>Litre</option><option>Barre</option></select></div>
-          <div><label>Quantité</label><input type="number" id="fQte" value="1" min="0" step="0.01"></div>
-          <div><label>Prix unitaire</label><input type="number" id="fPU" value="0" min="0" step="0.01"></div>
-          <div><label>Acompte versé</label><input type="number" id="fAcompte" value="0" min="0" step="0.01"></div>
+          <div><label>Quantité</label><input type="number" id="fQte" value="1" step="0.01"></div>
+          <div><label>Prix unitaire</label><input type="number" id="fPU" value="0" step="0.01"></div>
+          <div><label>Acompte versé</label><input type="number" id="fAcompte" value="0" step="0.01"></div>
         </div>
+
         <div class="signature-container">
-          <label>✍️ SIGNATURE DU FOURNISSEUR (au doigt)</label>
+          <label>✍️ SIGNATURE DU FOURNISSEUR (au doigt) — Choix de couleur</label>
+          <div class="sig-colors-bar" id="sigColorsF">
+            <button type="button" class="sig-swatch active" style="background:#1e3a5f;" data-color="#1e3a5f" onclick="setCouleurSignature('F','#1e3a5f',this)"></button>
+            <button type="button" class="sig-swatch" style="background:#000000;" data-color="#000000" onclick="setCouleurSignature('F','#000000',this)"></button>
+            <button type="button" class="sig-swatch" style="background:#e30613;" data-color="#e30613" onclick="setCouleurSignature('F','#e30613',this)"></button>
+            <button type="button" class="sig-swatch" style="background:#008000;" data-color="#008000" onclick="setCouleurSignature('F','#008000',this)"></button>
+            <button type="button" class="sig-swatch" style="background:#6b21a8;" data-color="#6b21a8" onclick="setCouleurSignature('F','#6b21a8',this)"></button>
+            <input type="color" id="sigColorPickerF" class="sig-color-picker" value="#1e3a5f" onchange="setCouleurSignature('F',this.value,null)" title="Couleur personnalisée">
+          </div>
           <div class="signature-canvas-wrapper">
             <canvas id="sigCanvasF" class="signature-canvas"></canvas>
             <div class="signature-placeholder" id="sigPlaceholderF">Signez ici avec le doigt</div>
           </div>
           <div class="signature-actions"><button class="btn gris" onclick="effacerSignatureF()">🗑️ Effacer</button></div>
         </div>
+
         <div style="margin-top:10px;"><button class="btn vert full" onclick="ajouterFourniture()">➕ Ajouter la fourniture</button></div>
         <div id="msgFF" class="msg"></div>
       </div>
@@ -553,7 +607,7 @@
         <div class="section-titre">2. DÉTAIL DES FOURNITURES</div>
         <div class="scroll-x">
           <table class="fact">
-            <thead><tr><th>DATE</th><th>PRODUIT</th><th>UNITÉ</th><th>QTÉ</th><th>P.U.</th><th>TOTAL</th><th>ACOMPTE</th><th>SOLDE</th><th>SIGNATURE</th><th class="no-print">ACTIONS</th></tr></thead>
+            <thead><tr><th>DATE</th><th>PRODUIT</th><th>UNITÉ</th><th>QTÉ</th><th>P.U.</th><th>TOTAL</th><th>ACOMPTE</th><th>SOLDE</th><th>SIGNATURE</th><th>ACTIONS</th></tr></thead>
             <tbody id="corpsFournitures"></tbody>
             <tfoot><tr class="total"><td colspan="5">TOTAL</td><td class="total-total" id="fTotalTotal">0</td><td class="total-montant" id="fTotalAcompte">0</td><td class="total-solde" id="fTotalSolde">0</td><td colspan="2"></td></tr></tfoot>
           </table>
@@ -565,7 +619,7 @@
           <tr class="solde"><td class="label">SOLDE À PAYER</td><td class="valeur" id="fResumeSolde">0</td></tr>
         </table>
         <div class="obs-titre">OBSERVATION</div>
-        <div class="obs-zone"><textarea id="fObservation" placeholder="Saisir une observation..."></textarea></div>
+        <div class="obs-zone"><textarea id="fObservation"></textarea></div>
         <div class="actions-bar no-print">
           <button class="btn bleu" onclick="window.print()">🖨️ PDF / Imprimer</button>
           <button class="btn vert" onclick="exporterWordF()">📄 Word</button>
@@ -577,45 +631,33 @@
 
     <div id="f-pageListe" class="page">
       <div class="form-box no-print">
-        <h3>➕ Ajouter un nouveau fournisseur</h3>
+        <h3>➕ Ajouter un fournisseur</h3>
         <div class="form-grid">
-          <div><label>Nom</label><input id="fNomInit" placeholder="Ex: SARL BATIMAT"></div>
-          <div><label>Téléphone</label><input type="tel" id="fTelInit" placeholder="+243 ..."></div>
+          <div><label>Nom</label><input id="fNomInit"></div>
+          <div><label>Téléphone</label><input type="tel" id="fTelInit"></div>
           <div style="display:flex;align-items:flex-end;"><button class="btn vert full" onclick="ajouterFournisseurListe()">Ajouter</button></div>
         </div>
         <div id="msgFP" class="msg"></div>
       </div>
-      <h3 style="margin:10px 0;color:#1e3a5f;">🚚 Liste des fournisseurs</h3>
-      <div class="search-bar no-print"><input type="text" id="rechercheListeF" placeholder="🔍 Rechercher par nom..." oninput="renderListeF()"></div>
-      <div class="scroll-x">
-        <table class="liste"><thead><tr><th>Nom</th><th>Téléphone</th><th>Nb fournitures</th><th>Total achats</th><th>Acomptes</th><th>Solde dû</th><th>État</th><th class="no-print">Actions</th></tr></thead><tbody id="corpsListeF"></tbody></table>
-      </div>
-      <div class="totaux" id="totauxListeF"></div>
+      <div class="search-bar no-print"><input type="text" id="rechercheListeF" placeholder="🔍 Rechercher..." oninput="renderListeF()"></div>
+      <div class="scroll-x"><table class="liste"><thead><tr><th>Nom</th><th>Tél</th><th>Nb</th><th>Total</th><th>Acomptes</th><th>Solde</th><th>État</th><th>Actions</th></tr></thead><tbody id="corpsListeF"></tbody></table></div>
     </div>
 
     <div id="f-pageReleve" class="page">
-      <div class="search-bar no-print"><input type="text" id="rechercheReleveF" placeholder="🔍 Rechercher un fournisseur..." oninput="filtrerSelectReleveF()"></div>
+      <div class="search-bar no-print"><input type="text" id="rechercheReleveF" placeholder="🔍 Rechercher..." oninput="filtrerSelectReleveF()"></div>
       <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
         <select id="selectReleveF" onchange="afficherReleveF()" style="flex:1;padding:8px;border:2px solid #000;border-radius:4px;font-weight:bold;"></select>
         <select id="rMoisF" onchange="afficherReleveF()" style="padding:8px;border:2px solid #000;border-radius:4px;font-weight:bold;">
-          <option value="0">Janvier</option><option value="1">Février</option><option value="2">Mars</option>
-          <option value="3">Avril</option><option value="4">Mai</option><option value="5">Juin</option>
-          <option value="6">Juillet</option><option value="7">Août</option><option value="8">Septembre</option>
-          <option value="9">Octobre</option><option value="10">Novembre</option><option value="11">Décembre</option>
+          <option value="0">Janvier</option><option value="1">Février</option><option value="2">Mars</option><option value="3">Avril</option><option value="4">Mai</option><option value="5">Juin</option><option value="6">Juillet</option><option value="7">Août</option><option value="8">Septembre</option><option value="9">Octobre</option><option value="10">Novembre</option><option value="11">Décembre</option>
         </select>
         <input type="number" id="rAnneeF" value="2026" onchange="afficherReleveF()" style="padding:8px;border:2px solid #000;border-radius:4px;width:100px;font-weight:bold;">
-        <select id="rStatutF" onchange="afficherReleveF()" style="padding:8px;border:2px solid #000;border-radius:4px;font-weight:bold;">
-          <option value="tous">Toutes</option><option value="paye">Payées</option><option value="partiel">Partielles</option><option value="impaye">Impayées</option>
-        </select>
       </div>
       <div id="zoneReleveF"></div>
     </div>
 
     <div id="f-pageRapports" class="page">
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-        <button class="btn bleu" onclick="afficherRapportF('global')">📊 Rapport global</button>
-        <button class="btn orange" onclick="afficherRapportF('detail')">📋 Rapport détaillé</button>
-        <button class="btn violet" onclick="afficherRapportF('impayes')">💰 Rapport impayés</button>
+        <button class="btn bleu" onclick="afficherRapportF()">📊 Global</button>
         <button class="btn vert" onclick="envoyerRapportWhatsAppF()">📱 WhatsApp</button>
         <button class="btn bleu" onclick="exporterRapportWordF()">📄 Word</button>
         <button class="btn rouge" onclick="window.print()">🖨️ PDF</button>
@@ -642,8 +684,8 @@
         <div class="form-grid">
           <div><label>Date</label><input type="date" id="mDate"></div>
           <div><label>Type</label><select id="mType"><option value="entree">Entrée</option><option value="sortie">Sortie</option></select></div>
-          <div><label>Quantité</label><input type="number" id="mQte" value="1" min="0" step="0.01"></div>
-          <div><label>Motif / Référence</label><input type="text" id="mMotif" placeholder="Ex: Fournisseur SARL"></div>
+          <div><label>Quantité</label><input type="number" id="mQte" value="1" step="0.01"></div>
+          <div><label>Motif</label><input type="text" id="mMotif"></div>
           <div style="display:flex;align-items:flex-end;"><button class="btn vert full" onclick="ajouterMouvement()">Ajouter</button></div>
         </div>
         <div id="msgM" class="msg"></div>
@@ -651,26 +693,20 @@
       <div id="zoneFicheS">
         <div class="titre-principal">FICHE DE STOCK</div>
         <div class="section-titre">1. INFORMATIONS SUR LE PRODUIT</div>
-        <div class="ligne-info"><div class="cell-info bleu">Désignation du produit</div><div class="cell-info bleu" id="infoSNomLabel">—</div></div>
+        <div class="ligne-info"><div class="cell-info bleu">Désignation</div><div class="cell-info bleu" id="infoSNomLabel">—</div></div>
         <div class="section-titre">2. STOCK INITIAL</div>
         <div class="ligne-info"><div class="cell-info bleu">Stock initial</div><div class="cell-info bleu">Date</div></div>
         <div class="ligne-info"><div class="cell-info rouge" id="stockInitial">0</div><div class="cell-info rouge" id="dateInitiale">—</div></div>
         <div class="section-titre">3. MOUVEMENT DE STOCK</div>
-        <div class="scroll-x">
-          <table class="mvts">
-            <thead><tr><th>DATE</th><th>ENTREES</th><th>SORTIES</th><th>STOCK RESTANT</th><th>MOTIF/REFERENCE</th><th class="no-print">ACTIONS</th></tr></thead>
-            <tbody id="corpsMvts"></tbody>
-            <tfoot><tr class="total"><td>TOTAL</td><td class="total-total" id="sTotalEntrees">0</td><td class="total-montant" id="sTotalSorties">0</td><td class="total-solde" id="sTotalReste">0</td><td></td><td class="no-print"></td></tr></tfoot>
-          </table>
-        </div>
-        <div class="section-titre">4. INVENTAIRE & OBSERVATIONS</div>
+        <div class="scroll-x"><table class="mvts"><thead><tr><th>DATE</th><th>ENTREES</th><th>SORTIES</th><th>STOCK RESTANT</th><th>MOTIF</th><th>ACTIONS</th></tr></thead><tbody id="corpsMvts"></tbody><tfoot><tr class="total"><td>TOTAL</td><td class="total-total" id="sTotalEntrees">0</td><td class="total-montant" id="sTotalSorties">0</td><td class="total-solde" id="sTotalReste">0</td><td colspan="2"></td></tr></tfoot></table></div>
+        <div class="section-titre">4. INVENTAIRE</div>
         <table class="inv">
           <tr class="theo"><td class="label">STOCK THEORIQUE</td><td class="valeur" id="stockTheorique">0</td></tr>
           <tr class="phys"><td class="label">STOCK PHYSIQUE</td><td class="valeur"><input type="number" id="stockPhysique" value="0" onchange="calculerEcart()" style="width:100%;border:none;text-align:center;font-size:16px;font-weight:bold;outline:none;background:transparent;"></td></tr>
           <tr class="ecart"><td class="label">ECART</td><td class="valeur" id="ecart">0</td></tr>
         </table>
         <div class="obs-titre">OBSERVATION</div>
-        <div class="obs-zone"><textarea id="sObservation" placeholder="Saisir une observation..."></textarea></div>
+        <div class="obs-zone"><textarea id="sObservation"></textarea></div>
         <div class="actions-bar no-print">
           <button class="btn bleu" onclick="window.print()">🖨️ PDF / Imprimer</button>
           <button class="btn vert" onclick="exporterWordS()">📄 Word</button>
@@ -682,25 +718,22 @@
 
     <div id="s-pageDepot" class="page">
       <div class="form-box no-print">
-        <h3>➕ Ajouter un nouveau produit au dépôt</h3>
+        <h3>➕ Ajouter un produit au dépôt</h3>
         <div class="form-grid">
-          <div><label>Désignation</label><input id="sNomInit" placeholder="Ex: Ciment 50kg"></div>
+          <div><label>Désignation</label><input id="sNomInit"></div>
           <div><label>Unité</label><select id="sUniteInit"><option>Pièce</option><option>Sac</option><option>Kg</option><option>m³</option><option>Litre</option><option>Barre</option></select></div>
-          <div><label>Stock initial</label><input type="number" id="sInitialInit" value="0" min="0"></div>
-          <div><label>Date initiale</label><input type="date" id="sDateInit"></div>
-          <div style="display:flex;align-items:flex-end;"><button class="btn vert full" onclick="ajouterProduitDepot()">Ajouter au dépôt</button></div>
+          <div><label>Stock initial</label><input type="number" id="sInitialInit" value="0"></div>
+          <div><label>Date</label><input type="date" id="sDateInit"></div>
+          <div style="display:flex;align-items:flex-end;"><button class="btn vert full" onclick="ajouterProduitDepot()">Ajouter</button></div>
         </div>
         <div id="msgSP" class="msg"></div>
       </div>
-      <h3 style="margin:10px 0;color:#1e3a5f;">📦 Liste des produits en dépôt</h3>
-      <div class="scroll-x"><table class="liste"><thead><tr><th>Produit</th><th>Unité</th><th>Stock initial</th><th>Entrées</th><th>Sorties</th><th>Stock actuel</th><th>État</th><th class="no-print">Actions</th></tr></thead><tbody id="corpsDepot"></tbody></table></div>
-      <div class="totaux" id="totauxDepot"></div>
+      <div class="scroll-x"><table class="liste"><thead><tr><th>Produit</th><th>Unité</th><th>Initial</th><th>Entrées</th><th>Sorties</th><th>Actuel</th><th>État</th><th>Actions</th></tr></thead><tbody id="corpsDepot"></tbody></table></div>
     </div>
 
     <div id="s-pageRapports" class="page">
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-        <button class="btn bleu" onclick="afficherRapportS('global')">📊 Rapport global</button>
-        <button class="btn orange" onclick="afficherRapportS('detail')">📋 Rapport détaillé</button>
+        <button class="btn bleu" onclick="afficherRapportS()">📊 Global</button>
         <button class="btn vert" onclick="envoyerRapportWhatsAppS()">📱 WhatsApp</button>
         <button class="btn bleu" onclick="exporterRapportWordS()">📄 Word</button>
         <button class="btn rouge" onclick="window.print()">🖨️ PDF</button>
@@ -727,7 +760,7 @@
     <button onclick="ouvrirModalTutoriel()">📖 Tutoriel</button>
     <button onclick="ouvrirModalSecurite()">🔐 Page de connexion / Sécurité</button>
     <button onclick="basculerContraste()">🌗 Contraste (Clair / Sombre)</button>
-    <button onclick="exporterSauvegardeJSON()">💾 Sauvegarder données (.json)</button>
+    <button onclick="exporterSauvegardeJSON()">💾 Sauvegarder (.json)</button>
     <hr class="drawer-sep">
     <button onclick="retourArriere()">⬅ Retour</button>
     <button class="danger" onclick="deconnecter()">🚪 Déconnexion</button>
@@ -737,285 +770,280 @@
 <div class="modal" id="modal"><div class="modal-content" id="modalContent"></div></div>
 
 <script>
-var CLE_PASS = 'chantier_password';
-var CLE_SESSION = 'chantier_session';
-var MOT_DE_PASSE_DEFAUT = 'chantier2026';
+/* ============ 24 POLICES D'IMPRESSION ============ */
+var POLICES_24 = [
+  { nom: 'Arial', css: 'Arial, sans-serif' },
+  { nom: 'Georgia', css: 'Georgia, serif' },
+  { nom: 'Times New Roman', css: '"Times New Roman", Times, serif' },
+  { nom: 'Courier New', css: '"Courier New", Courier, monospace' },
+  { nom: 'Verdana', css: 'Verdana, Geneva, sans-serif' },
+  { nom: 'Tahoma', css: 'Tahoma, Geneva, sans-serif' },
+  { nom: 'Trebuchet MS', css: '"Trebuchet MS", sans-serif' },
+  { nom: 'Calibri', css: 'Calibri, Candara, sans-serif' },
+  { nom: 'Segoe UI', css: '"Segoe UI", Roboto, sans-serif' },
+  { nom: 'Garamond', css: 'Garamond, Baskerville, serif' },
+  { nom: 'Palatino', css: '"Palatino Linotype", "Book Antiqua", Palatino, serif' },
+  { nom: 'Book Antiqua', css: '"Book Antiqua", Palatino, serif' },
+  { nom: 'Cambria', css: 'Cambria, Georgia, serif' },
+  { nom: 'Consolas', css: 'Consolas, Monaco, monospace' },
+  { nom: 'Lucida Console', css: '"Lucida Console", Monaco, monospace' },
+  { nom: 'Impact', css: 'Impact, Haettenschweiler, sans-serif' },
+  { nom: 'Comic Sans MS', css: '"Comic Sans MS", cursive, sans-serif' },
+  { nom: 'Franklin Gothic', css: '"Franklin Gothic Medium", "Arial Narrow", sans-serif' },
+  { nom: 'Century Gothic', css: '"Century Gothic", AppleGothic, sans-serif' },
+  { nom: 'Arial Black', css: '"Arial Black", Gadget, sans-serif' },
+  { nom: 'Helvetica', css: 'Helvetica, Arial, sans-serif' },
+  { nom: 'Roboto', css: 'Roboto, Arial, sans-serif' },
+  { nom: 'Open Sans', css: '"Open Sans", Arial, sans-serif' },
+  { nom: 'Montserrat', css: 'Montserrat, Arial, sans-serif' }
+];
 
-function obtenirMotDePasse() { return localStorage.getItem(CLE_PASS) || MOT_DE_PASSE_DEFAUT; }
-function verifierMotDePasse() {
-  var saisi = document.getElementById('login-password').value;
-  var attendu = obtenirMotDePasse();
-  var msg = document.getElementById('login-msg');
-  var input = document.getElementById('login-password');
-  if (saisi === attendu) {
-    msg.textContent = '';
-    input.classList.remove('error');
-    if (document.getElementById('login-remember').checked) localStorage.setItem(CLE_SESSION, 'active');
-    else sessionStorage.setItem(CLE_SESSION, 'active');
-    ouvrirApplication();
-  } else {
-    input.classList.add('error');
-    msg.textContent = '❌ Mot de passe incorrect';
-    setTimeout(function() { input.classList.remove('error'); }, 500);
-    input.value = '';
-    input.focus();
-  }
-}
-function ouvrirApplication() {
-  document.getElementById('login-screen').classList.add('hidden');
-  document.getElementById('app-container').style.display = 'block';
-  initApp();
-}
-function deconnecter() {
-  if (!confirm('Voulez-vous vous déconnecter ?')) return;
-  localStorage.removeItem(CLE_SESSION);
-  sessionStorage.removeItem(CLE_SESSION);
-  location.reload();
-}
-function sessionActive() {
-  return localStorage.getItem(CLE_SESSION) === 'active' || sessionStorage.getItem(CLE_SESSION) === 'active';
+function initOptionsImpression() {
+  var sel = $('printFontSelect');
+  if (!sel) return;
+  sel.innerHTML = '';
+  POLICES_24.forEach(function(p, idx) {
+    var opt = document.createElement('option');
+    opt.value = String(idx);
+    opt.textContent = (idx + 1) + '. ' + p.nom;
+    sel.appendChild(opt);
+  });
+  var savedIdx = parseInt(localStorage.getItem('chantier_print_font_idx') || '0', 10);
+  var savedSize = Math.min(24, Math.max(10, parseInt(localStorage.getItem('chantier_print_size') || '13', 10)));
+  if (isNaN(savedIdx) || savedIdx < 0 || savedIdx >= POLICES_24.length) savedIdx = 0;
+  sel.value = String(savedIdx);
+  $('printSizeRange').value = String(savedSize);
+  appliquerOptionsImpression();
 }
 
-window.addEventListener('load', function() {
-  if (localStorage.getItem('chantier_dark_mode') === '1') document.body.classList.add('dark-mode');
-  var splash = document.getElementById('splash-screen');
-  var login = document.getElementById('login-screen');
-  setTimeout(function() {
-    splash.classList.add('hidden');
-    if (sessionActive()) {
-      document.getElementById('app-container').style.display = 'block';
-      initApp();
-    } else {
-      login.classList.remove('hidden');
-      setTimeout(function() { var inp = document.getElementById('login-password'); if (inp) inp.focus(); }, 500);
-    }
-  }, 2000);
-  document.getElementById('login-password').addEventListener('keypress', function(e) { if (e.key === 'Enter') verifierMotDePasse(); });
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(function(err) { console.log('SW erreur:', err); });
-  }
+function appliquerOptionsImpression() {
+  var idx = parseInt($('printFontSelect').value, 10) || 0;
+  var size = Math.min(24, Math.max(10, parseInt($('printSizeRange').value, 10) || 13));
+  var police = POLICES_24[idx] || POLICES_24[0];
+  document.documentElement.style.setProperty('--print-font', police.css);
+  document.documentElement.style.setProperty('--print-size', size + 'px');
+  document.body.classList.add('print-styled');
+  $('printSizeVal').textContent = String(size);
+  $('printPreviewBadge').textContent = 'Aperçu actif : ' + police.nom + ' · ' + size + 'px';
+  localStorage.setItem('chantier_print_font_idx', String(idx));
+  localStorage.setItem('chantier_print_size', String(size));
+}
+
+function resetOptionsImpression() {
+  localStorage.setItem('chantier_print_font_idx', '0');
+  localStorage.setItem('chantier_print_size', '13');
+  initOptionsImpression();
+}
+
+/* ============ AUTH & SESSION ============ */
+var CLE_PASS = 'chantier_password', CLE_SESSION = 'chantier_session', MOT_DE_PASSE_DEFAUT = 'chantier2026';
+function obtenirMotDePasse(){ return localStorage.getItem(CLE_PASS) || MOT_DE_PASSE_DEFAUT; }
+function verifierMotDePasse(){
+  var s=$('login-password').value, a=obtenirMotDePasse(), msg=$('login-msg'), inp=$('login-password');
+  if(s===a){ msg.textContent=''; inp.classList.remove('error'); if($('login-remember').checked)localStorage.setItem(CLE_SESSION,'active'); else sessionStorage.setItem(CLE_SESSION,'active'); ouvrirApplication(); }
+  else { inp.classList.add('error'); msg.textContent='❌ Mot de passe incorrect'; setTimeout(function(){inp.classList.remove('error');},500); inp.value=''; inp.focus(); }
+}
+function ouvrirApplication(){ $('login-screen').classList.add('hidden'); $('app-container').style.display='block'; initApp(); }
+function deconnecter(){ if(!confirm('Voulez-vous vous déconnecter ?')) return; localStorage.removeItem(CLE_SESSION); sessionStorage.removeItem(CLE_SESSION); location.reload(); }
+function sessionActive(){ return localStorage.getItem(CLE_SESSION)==='active' || sessionStorage.getItem(CLE_SESSION)==='active'; }
+
+window.addEventListener('load', function(){
+  if(localStorage.getItem('chantier_dark_mode')==='1') document.body.classList.add('dark-mode');
+  initOptionsImpression();
+  setTimeout(function(){
+    $('splash-screen').classList.add('hidden');
+    if(sessionActive()){ $('app-container').style.display='block'; initApp(); }
+    else { $('login-screen').classList.remove('hidden'); setTimeout(function(){var i=$('login-password');if(i)i.focus();},400); }
+  }, 1800);
+  $('login-password').addEventListener('keypress', function(e){ if(e.key==='Enter') verifierMotDePasse(); });
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function(){});
 });
 
-function initApp() {
-  document.getElementById('selectDevise').value = devise;
+function initApp(){
+  $('selectDevise').value = devise;
   document.querySelectorAll('.lbl-devise').forEach(function(e){ e.textContent = devise; });
   remplirSelectJournalier(); remplirSelectReleve(); remplirSelectFournisseur(); remplirSelectReleveF(); remplirSelectProduit();
-  document.getElementById('pMois').value = new Date().getMonth();
-  document.getElementById('pAnnee').value = new Date().getFullYear();
-  document.getElementById('fDate').value = new Date().toISOString().slice(0,10);
-  document.getElementById('mDate').value = new Date().toISOString().slice(0,10);
-  document.getElementById('sDateInit').value = new Date().toISOString().slice(0,10);
-  chargerFiche(); chargerFicheF(); chargerFicheS(); renderDepot(); initSignatureF();
+  $('pMois').value = new Date().getMonth(); $('pAnnee').value = new Date().getFullYear();
+  $('fDate').value = new Date().toISOString().slice(0,10); $('mDate').value = new Date().toISOString().slice(0,10); $('sDateInit').value = new Date().toISOString().slice(0,10);
+  chargerFiche(); chargerFicheF(); chargerFicheS(); renderDepot(); initSignatureF(); initOptionsImpression();
 }
 
-var sigCanvasF = null, sigCtxF = null, sigDrawingF = false, sigHasDataF = false;
-function initSignatureF() {
-  sigCanvasF = document.getElementById('sigCanvasF');
-  if (!sigCanvasF) return;
-  sigCtxF = sigCanvasF.getContext('2d');
-  ajusterTailleCanvas(sigCanvasF);
-  sigCtxF.strokeStyle = '#1e3a5f'; sigCtxF.lineWidth = 2.5; sigCtxF.lineCap = 'round'; sigCtxF.lineJoin = 'round';
-  sigCanvasF.onmousedown = sigStartF; sigCanvasF.onmousemove = sigMoveF; sigCanvasF.onmouseup = sigEndF; sigCanvasF.onmouseleave = sigEndF;
-  sigCanvasF.ontouchstart = sigStartF; sigCanvasF.ontouchmove = sigMoveF; sigCanvasF.ontouchend = sigEndF;
+/* ============ COULEURS DE SIGNATURE ============ */
+var couleurSigF = '#1e3a5f', couleurSigA = '#1e3a5f';
+function setCouleurSignature(cible, couleur, btnEl) {
+  if (cible === 'F') {
+    couleurSigF = couleur;
+    if ($('sigColorPickerF')) $('sigColorPickerF').value = couleur;
+    document.querySelectorAll('#sigColorsF .sig-swatch').forEach(function(b){ b.classList.toggle('active', b.dataset.color === couleur); });
+    if (sigCtxF) sigCtxF.strokeStyle = couleurSigF;
+  } else {
+    couleurSigA = couleur;
+    if ($('sigColorPickerA')) $('sigColorPickerA').value = couleur;
+    document.querySelectorAll('#sigColorsA .sig-swatch').forEach(function(b){ b.classList.toggle('active', b.dataset.color === couleur); });
+    if (sigCtxA) sigCtxA.strokeStyle = couleurSigA;
+  }
+  if (btnEl) btnEl.classList.add('active');
 }
-function ajusterTailleCanvas(canvas) {
-  var ratio = window.devicePixelRatio || 1;
-  var rect = canvas.getBoundingClientRect();
-  canvas.width = (rect.width || 300) * ratio; canvas.height = (rect.height || 150) * ratio;
-  var ctx = canvas.getContext('2d'); ctx.scale(ratio, ratio);
+
+var sigCanvasF=null, sigCtxF=null, sigDrawingF=false, sigHasDataF=false;
+function initSignatureF(){
+  sigCanvasF=$('sigCanvasF'); if(!sigCanvasF) return;
+  sigCtxF=sigCanvasF.getContext('2d'); ajusterTailleCanvas(sigCanvasF);
+  sigCtxF.strokeStyle=couleurSigF; sigCtxF.lineWidth=2.5; sigCtxF.lineCap='round'; sigCtxF.lineJoin='round';
+  sigCanvasF.onmousedown=sigStartF; sigCanvasF.onmousemove=sigMoveF; sigCanvasF.onmouseup=sigEndF; sigCanvasF.onmouseleave=sigEndF;
+  sigCanvasF.ontouchstart=sigStartF; sigCanvasF.ontouchmove=sigMoveF; sigCanvasF.ontouchend=sigEndF;
 }
-function getPosF(e) {
-  var rect = sigCanvasF.getBoundingClientRect();
-  var x = (e.touches && e.touches[0]) ? e.touches[0].clientX - rect.left : e.clientX - rect.left;
-  var y = (e.touches && e.touches[0]) ? e.touches[0].clientY - rect.top : e.clientY - rect.top;
-  return {x:x, y:y};
-}
-function sigStartF(e){ e.preventDefault(); sigDrawingF=true; sigHasDataF=true; var p=getPosF(e); sigCtxF.beginPath(); sigCtxF.moveTo(p.x,p.y); $('sigPlaceholderF').classList.add('hidden'); }
+function ajusterTailleCanvas(canvas){ var r=window.devicePixelRatio||1, rect=canvas.getBoundingClientRect(); canvas.width=(rect.width||300)*r; canvas.height=(rect.height||150)*r; canvas.getContext('2d').scale(r,r); }
+function getPosF(e){ var rect=sigCanvasF.getBoundingClientRect(); return {x:(e.touches&&e.touches[0]?e.touches[0].clientX:e.clientX)-rect.left, y:(e.touches&&e.touches[0]?e.touches[0].clientY:e.clientY)-rect.top}; }
+function sigStartF(e){ e.preventDefault(); sigDrawingF=true; sigHasDataF=true; sigCtxF.strokeStyle=couleurSigF; var p=getPosF(e); sigCtxF.beginPath(); sigCtxF.moveTo(p.x,p.y); $('sigPlaceholderF').classList.add('hidden'); }
 function sigMoveF(e){ if(!sigDrawingF) return; e.preventDefault(); var p=getPosF(e); sigCtxF.lineTo(p.x,p.y); sigCtxF.stroke(); }
 function sigEndF(){ sigDrawingF=false; }
-function effacerSignatureF(){ if(!sigCanvasF) return; ajusterTailleCanvas(sigCanvasF); sigCtxF.strokeStyle='#1e3a5f'; sigCtxF.lineWidth=2.5; sigHasDataF=false; $('sigPlaceholderF').classList.remove('hidden'); }
-function obtenirSignatureF(){ return (!sigHasDataF || !sigCanvasF) ? '' : sigCanvasF.toDataURL('image/png'); }
+function effacerSignatureF(){ if(!sigCanvasF) return; ajusterTailleCanvas(sigCanvasF); sigCtxF.strokeStyle=couleurSigF; sigCtxF.lineWidth=2.5; sigCtxF.lineCap='round'; sigCtxF.lineJoin='round'; sigHasDataF=false; $('sigPlaceholderF').classList.remove('hidden'); }
+function obtenirSignatureF(){ return (!sigHasDataF||!sigCanvasF)?'':sigCanvasF.toDataURL('image/png'); }
 
-var DBget = function(k, def){ try { var v = localStorage.getItem('ch_'+k); return v!==null ? JSON.parse(v) : def; } catch(e){ return def; } };
-var DBset = function(k,v){ localStorage.setItem('ch_'+k, JSON.stringify(v)); };
-var journaliers = DBget('journaliers', []), pointages = DBget('pointages', []), configs = DBget('configs', {}), obsJ = DBget('obsJ', {}), acomptes = DBget('acomptes', []);
-var fournisseurs = DBget('fournisseurs', []), fournitures = DBget('fournitures', []), obsF = DBget('obsF', {});
-var stocks = DBget('stocks', []), mouvements = DBget('mouvements', []), stockInitialData = DBget('stockInitialData', {}), obsS = DBget('obsS', {});
-var devise = DBget('devise', 'FC'), symboles = { 'FC': 'FC', 'USD': '$' };
-function symboleDevise(){ return symboles[devise] || 'FC'; }
-function changerDevise(){ devise = $('selectDevise').value; DBset('devise', devise); document.querySelectorAll('.lbl-devise').forEach(function(e){ e.textContent = devise; }); chargerFiche(); renderListe(); chargerFicheF(); renderListeF(); afficherReleveF(); chargerFicheS(); renderDepot(); }
-function $(id){ return document.getElementById(id); }
-function fmt(n){ var v = Number(n)||0; return (Math.round(v*100)/100).toLocaleString('fr-FR'); }
-function mt(n){ return fmt(n) + ' ' + symboleDevise(); }
-function pad2(n){ return (n<10?'0':'')+n; }
-function formaterDate(iso){ if(!iso) return ''; var p = iso.split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : iso; }
-function sauverTout(){ DBset('journaliers',journaliers); DBset('pointages',pointages); DBset('configs',configs); DBset('obsJ',obsJ); DBset('acomptes',acomptes); DBset('fournisseurs',fournisseurs); DBset('fournitures',fournitures); DBset('obsF',obsF); DBset('stocks',stocks); DBset('mouvements',mouvements); DBset('stockInitialData',stockInitialData); DBset('obsS',obsS); }
+/* ============ DB & NAVIGATION ============ */
+var DBget=function(k,d){try{var v=localStorage.getItem('ch_'+k);return v!==null?JSON.parse(v):d;}catch(e){return d;}};
+var DBset=function(k,v){localStorage.setItem('ch_'+k,JSON.stringify(v));};
+var journaliers=DBget('journaliers',[]), pointages=DBget('pointages',[]), configs=DBget('configs',{}), obsJ=DBget('obsJ',{}), acomptes=DBget('acomptes',[]);
+var fournisseurs=DBget('fournisseurs',[]), fournitures=DBget('fournitures',[]), obsF=DBget('obsF',{});
+var stocks=DBget('stocks',[]), mouvements=DBget('mouvements',[]), stockInitialData=DBget('stockInitialData',{}), obsS=DBget('obsS',{});
+var devise=DBget('devise','FC'), symboles={'FC':'FC','USD':'$'};
+function symboleDevise(){return symboles[devise]||'FC';}
+function changerDevise(){devise=$('selectDevise').value;DBset('devise',devise);document.querySelectorAll('.lbl-devise').forEach(function(e){e.textContent=devise;});chargerFiche();renderListe();chargerFicheF();renderListeF();afficherReleveF();chargerFicheS();renderDepot();}
+function $(id){return document.getElementById(id);}
+function fmt(n){var v=Number(n)||0;return (Math.round(v*100)/100).toLocaleString('fr-FR');}
+function mt(n){return fmt(n)+' '+symboleDevise();}
+function pad2(n){return (n<10?'0':'')+n;}
+function formaterDate(iso){if(!iso)return '';var p=iso.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso;}
+function sauverTout(){DBset('journaliers',journaliers);DBset('pointages',pointages);DBset('configs',configs);DBset('obsJ',obsJ);DBset('acomptes',acomptes);DBset('fournisseurs',fournisseurs);DBset('fournitures',fournitures);DBset('obsF',obsF);DBset('stocks',stocks);DBset('mouvements',mouvements);DBset('stockInitialData',stockInitialData);DBset('obsS',obsS);}
 
-var historiqueNavigation = ['journaliers'];
-function ouvrirMenuDrawer(){ $('sideDrawer').classList.add('open'); $('drawerOverlay').classList.add('open'); }
-function fermerMenuDrawer(){ $('sideDrawer').classList.remove('open'); $('drawerOverlay').classList.remove('open'); }
-function allerSection(nom){ fermerMenuDrawer(); if(historiqueNavigation[historiqueNavigation.length-1]!==nom) historiqueNavigation.push(nom); afficherApp(nom); }
-function retourArriere(){
-  if($('sideDrawer').classList.contains('open')){ fermerMenuDrawer(); return; }
-  if($('modal').classList.contains('active')){ fermerModal(); return; }
-  if(historiqueNavigation.length>1){ historiqueNavigation.pop(); afficherApp(historiqueNavigation[historiqueNavigation.length-1]); }
-  else afficherApp('journaliers');
-}
-function basculerContraste(){ document.body.classList.toggle('dark-mode'); localStorage.setItem('chantier_dark_mode', document.body.classList.contains('dark-mode')?'1':'0'); fermerMenuDrawer(); }
+var historiqueNavigation=['journaliers'];
+function ouvrirMenuDrawer(){$('sideDrawer').classList.add('open');$('drawerOverlay').classList.add('open');}
+function fermerMenuDrawer(){$('sideDrawer').classList.remove('open');$('drawerOverlay').classList.remove('open');}
+function allerSection(n){fermerMenuDrawer();if(historiqueNavigation[historiqueNavigation.length-1]!==n)historiqueNavigation.push(n);afficherApp(n);}
+function retourArriere(){if($('sideDrawer').classList.contains('open')){fermerMenuDrawer();return;}if($('modal').classList.contains('active')){fermerModal();return;}if(historiqueNavigation.length>1){historiqueNavigation.pop();afficherApp(historiqueNavigation[historiqueNavigation.length-1]);}else afficherApp('journaliers');}
+function basculerContraste(){document.body.classList.toggle('dark-mode');localStorage.setItem('chantier_dark_mode',document.body.classList.contains('dark-mode')?'1':'0');fermerMenuDrawer();}
 
-var touchStartX = 0, touchCurrentX = 0;
-document.addEventListener('touchstart', function(e){ touchStartX = e.touches[0].clientX; touchCurrentX = touchStartX; }, {passive:true});
-document.addEventListener('touchmove', function(e){ touchCurrentX = e.touches[0].clientX; }, {passive:true});
-document.addEventListener('touchend', function(){
-  var diff = touchCurrentX - touchStartX;
-  var open = $('sideDrawer').classList.contains('open');
-  if(!open && touchStartX < 35 && diff > 60) ouvrirMenuDrawer();
-  if(open && diff < -60) fermerMenuDrawer();
-}, {passive:true});
+var touchStartX=0, touchCurrentX=0;
+document.addEventListener('touchstart',function(e){touchStartX=e.touches[0].clientX;touchCurrentX=touchStartX;},{passive:true});
+document.addEventListener('touchmove',function(e){touchCurrentX=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',function(){var d=touchCurrentX-touchStartX,o=$('sideDrawer').classList.contains('open');if(!o&&touchStartX<35&&d>60)ouvrirMenuDrawer();if(o&&d<-60)fermerMenuDrawer();},{passive:true});
 
-function afficherApp(nom){
-  document.querySelectorAll('.app-section').forEach(function(s){ s.classList.remove('active'); });
-  document.querySelectorAll('.menu-principal > button').forEach(function(b){ if(!b.classList.contains('btn-logout')) b.classList.remove('active'); });
-  if(nom==='journaliers'){ $('appJournaliers').classList.add('active'); $('btnMenuJournaliers').classList.add('active'); }
-  if(nom==='fournisseurs'){ $('appFournisseurs').classList.add('active'); $('btnMenuFournisseurs').classList.add('active'); remplirSelectFournisseur(); chargerFicheF(); initSignatureF(); }
-  if(nom==='stock'){ $('appStock').classList.add('active'); $('btnMenuStock').classList.add('active'); remplirSelectProduit(); chargerFicheS(); renderDepot(); }
-}
-function afficherPageJ(nom){ document.querySelectorAll('#appJournaliers .page').forEach(function(p){p.classList.remove('active');}); document.querySelectorAll('#appJournaliers .sous-menu button').forEach(function(b){b.classList.remove('active');}); $('j-page'+nom.charAt(0).toUpperCase()+nom.slice(1)).classList.add('active'); $('j-nav'+nom.charAt(0).toUpperCase()+nom.slice(1)).classList.add('active'); if(nom==='liste') renderListe(); if(nom==='releve'){ remplirSelectReleve(); afficherReleve(); } }
-function afficherPageF(nom){ document.querySelectorAll('#appFournisseurs .page').forEach(function(p){p.classList.remove('active');}); document.querySelectorAll('#appFournisseurs .sous-menu button').forEach(function(b){b.classList.remove('active');}); $('f-page'+nom.charAt(0).toUpperCase()+nom.slice(1)).classList.add('active'); $('f-nav'+nom.charAt(0).toUpperCase()+nom.slice(1)).classList.add('active'); if(nom==='fiche') initSignatureF(); if(nom==='liste') renderListeF(); if(nom==='releve'){ remplirSelectReleveF(); afficherReleveF(); } }
-function afficherPageS(nom){ document.querySelectorAll('#appStock .page').forEach(function(p){p.classList.remove('active');}); document.querySelectorAll('#appStock .sous-menu button').forEach(function(b){b.classList.remove('active');}); $('s-page'+nom.charAt(0).toUpperCase()+nom.slice(1)).classList.add('active'); $('s-nav'+nom.charAt(0).toUpperCase()+nom.slice(1)).classList.add('active'); if(nom==='depot') renderDepot(); }
+function afficherApp(n){document.querySelectorAll('.app-section').forEach(function(s){s.classList.remove('active');});document.querySelectorAll('.menu-principal > button').forEach(function(b){if(!b.classList.contains('btn-logout'))b.classList.remove('active');});if(n==='journaliers'){$('appJournaliers').classList.add('active');$('btnMenuJournaliers').classList.add('active');}if(n==='fournisseurs'){$('appFournisseurs').classList.add('active');$('btnMenuFournisseurs').classList.add('active');remplirSelectFournisseur();chargerFicheF();initSignatureF();}if(n==='stock'){$('appStock').classList.add('active');$('btnMenuStock').classList.add('active');remplirSelectProduit();chargerFicheS();renderDepot();}}
+function afficherPageJ(n){document.querySelectorAll('#appJournaliers .page').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('#appJournaliers .sous-menu button').forEach(function(b){b.classList.remove('active');});$('j-page'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');$('j-nav'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');if(n==='liste')renderListe();if(n==='releve'){remplirSelectReleve();afficherReleve();}}
+function afficherPageF(n){document.querySelectorAll('#appFournisseurs .page').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('#appFournisseurs .sous-menu button').forEach(function(b){b.classList.remove('active');});$('f-page'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');$('f-nav'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');if(n==='fiche')initSignatureF();if(n==='liste')renderListeF();if(n==='releve'){remplirSelectReleveF();afficherReleveF();}}
+function afficherPageS(n){document.querySelectorAll('#appStock .page').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('#appStock .sous-menu button').forEach(function(b){b.classList.remove('active');});$('s-page'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');$('s-nav'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');if(n==='depot')renderDepot();}
 
-function ouvrirModalArchives(){
-  fermerMenuDrawer();
-  var jArch = journaliers.filter(function(j){return j.archive;});
-  var fArch = fournisseurs.filter(function(f){return f.archive;});
-  var sArch = stocks.filter(function(s){return s.archive;});
-  var html = '<h3>🗄️ Archives</h3>';
-  html += '<h4>👷 Journaliers ('+jArch.length+')</h4>';
-  jArch.forEach(function(j){ html += '<div class="acompte-ligne"><span>'+j.nom+' — '+j.tache+'</span><button class="btn small vert" onclick="restaurerJ('+j.id+')">↩</button></div>'; });
-  html += '<h4 style="margin-top:8px;">🚚 Fournisseurs ('+fArch.length+')</h4>';
-  fArch.forEach(function(f){ html += '<div class="acompte-ligne"><span>'+f.nom+'</span><button class="btn small vert" onclick="restaurerF('+f.id+')">↩</button></div>'; });
-  html += '<h4 style="margin-top:8px;">📦 Stock ('+sArch.length+')</h4>';
-  sArch.forEach(function(s){ html += '<div class="acompte-ligne"><span>'+s.produit+'</span><button class="btn small vert" onclick="restaurerS('+s.id+')">↩</button></div>'; });
-  html += '<div style="margin-top:12px;"><button class="btn gris full" onclick="fermerModal()">Fermer</button></div>';
-  $('modalContent').innerHTML = html; $('modal').classList.add('active');
-}
-function restaurerJ(id){ var x=journaliers.find(function(i){return i.id===id;}); if(x){x.archive=false;sauverTout();remplirSelectJournalier();renderListe();ouvrirModalArchives();} }
-function restaurerF(id){ var x=fournisseurs.find(function(i){return i.id===id;}); if(x){x.archive=false;sauverTout();remplirSelectFournisseur();renderListeF();ouvrirModalArchives();} }
-function restaurerS(id){ var x=stocks.find(function(i){return i.id===id;}); if(x){x.archive=false;sauverTout();remplirSelectProduit();renderDepot();ouvrirModalArchives();} }
+/* ============ MODALS TIROIR ============ */
+function ouvrirModalArchives(){fermerMenuDrawer();var jA=journaliers.filter(function(j){return j.archive;}),fA=fournisseurs.filter(function(f){return f.archive;}),sA=stocks.filter(function(s){return s.archive;});var h='<h3>🗄️ Archives</h3><h4>👷 Journaliers ('+jA.length+')</h4>';jA.forEach(function(j){h+='<div class="acompte-ligne"><span>'+j.nom+'</span><button class="btn small vert" onclick="restaurerJ('+j.id+')">↩</button></div>';});h+='<h4>🚚 Fournisseurs ('+fA.length+')</h4>';fA.forEach(function(f){h+='<div class="acompte-ligne"><span>'+f.nom+'</span><button class="btn small vert" onclick="restaurerF('+f.id+')">↩</button></div>';});h+='<h4>📦 Stock ('+sA.length+')</h4>';sA.forEach(function(s){h+='<div class="acompte-ligne"><span>'+s.produit+'</span><button class="btn small vert" onclick="restaurerS('+s.id+')">↩</button></div>';});h+='<button class="btn gris full" style="margin-top:10px;" onclick="fermerModal()">Fermer</button>';$('modalContent').innerHTML=h;$('modal').classList.add('active');}
+function restaurerJ(id){var x=journaliers.find(function(i){return i.id===id;});if(x){x.archive=false;sauverTout();remplirSelectJournalier();renderListe();ouvrirModalArchives();}}
+function restaurerF(id){var x=fournisseurs.find(function(i){return i.id===id;});if(x){x.archive=false;sauverTout();remplirSelectFournisseur();renderListeF();ouvrirModalArchives();}}
+function restaurerS(id){var x=stocks.find(function(i){return i.id===id;});if(x){x.archive=false;sauverTout();remplirSelectProduit();renderDepot();ouvrirModalArchives();}}
+function ouvrirModalTutoriel(){fermerMenuDrawer();$('modalContent').innerHTML='<h3>📖 Tutoriel</h3><p style="font-size:12px;line-height:1.6;">• <b>Signature :</b> Choisissez la couleur avant de signer.<br>• <b>Impression :</b> 24 polices et taille jusqu\'à 24 px.<br>• <b>Menu :</b> Glissez depuis la gauche ou cliquez sur ☰.</p><button class="btn vert full" style="margin-top:12px;" onclick="fermerModal()">OK</button>';$('modal').classList.add('active');}
+function ouvrirModalSecurite(){fermerMenuDrawer();$('modalContent').innerHTML='<h3>🔐 Sécurité</h3><label>Ancien</label><input type="password" id="secOld"><label>Nouveau</label><input type="password" id="secNew"><label>Confirmation</label><input type="password" id="secConfirm"><div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;"><button class="btn vert full" onclick="changerMotDePasse()">💾 Changer</button><button class="btn orange full" onclick="allerPageConnexion()">🔑 Connexion</button><button class="btn gris full" onclick="fermerModal()">Annuler</button></div>';$('modal').classList.add('active');}
+function changerMotDePasse(){var o=$('secOld').value,n=$('secNew').value.trim(),c=$('secConfirm').value.trim();if(o!==obtenirMotDePasse()){alert('Ancien incorrect');return;}if(n.length<4||n!==c){alert('Vérifiez le mot de passe');return;}localStorage.setItem(CLE_PASS,n);alert('✅ Modifié');fermerModal();}
+function allerPageConnexion(){fermerModal();$('app-container').style.display='none';$('login-screen').classList.remove('hidden');$('login-password').value='';}
+function exporterSauvegardeJSON(){fermerMenuDrawer();var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf('ch_')===0||k===CLE_PASS))d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='chantier_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();}
 
-function ouvrirModalTutoriel(){
-  fermerMenuDrawer();
-  $('modalContent').innerHTML = '<h3>📖 Tutoriel</h3><p style="font-size:12px;line-height:1.6;">• <b>☰ / Swipe :</b> Ouvrez le menu depuis le bord gauche.<br>• <b>Journaliers :</b> Pointage (1 / 0,5 / 0) + acomptes signés.<br>• <b>Fournisseurs :</b> Achats + signature = entrée stock auto.<br>• <b>Archives :</b> Restaurez les éléments supprimés.<br>• <b>JSON :</b> Sauvegardez vos données avant mise à jour APK.</p><div style="margin-top:12px;"><button class="btn vert full" onclick="fermerModal()">OK</button></div>';
-  $('modal').classList.add('active');
-}
-function ouvrirModalSecurite(){
-  fermerMenuDrawer();
-  $('modalContent').innerHTML = '<h3>🔐 Sécurité & Connexion</h3><label>Ancien mot de passe</label><input type="password" id="secOld"><label>Nouveau mot de passe</label><input type="password" id="secNew"><label>Confirmation</label><input type="password" id="secConfirm"><div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;"><button class="btn vert full" onclick="changerMotDePasse()">💾 Changer</button><button class="btn orange full" onclick="allerPageConnexion()">🔑 Page de connexion</button><button class="btn gris full" onclick="fermerModal()">Annuler</button></div>';
-  $('modal').classList.add('active');
-}
-function changerMotDePasse(){
-  var o=$('secOld').value, n=$('secNew').value.trim(), c=$('secConfirm').value.trim();
-  if(o!==obtenirMotDePasse()){ alert('Ancien mot de passe incorrect'); return; }
-  if(n.length<4){ alert('Minimum 4 caractères'); return; }
-  if(n!==c){ alert('Confirmation différente'); return; }
-  localStorage.setItem(CLE_PASS, n); alert('✅ Mot de passe modifié'); fermerModal();
-}
-function allerPageConnexion(){ fermerModal(); $('app-container').style.display='none'; $('login-screen').classList.remove('hidden'); $('login-password').value=''; }
-function exporterSauvegardeJSON(){
-  fermerMenuDrawer();
-  var dump={};
-  for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k && (k.indexOf('ch_')===0 || k===CLE_PASS)) dump[k]=localStorage.getItem(k); }
-  var blob=new Blob([JSON.stringify(dump,null,2)],{type:'application/json'});
-  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='chantier_backup_'+new Date().toISOString().slice(0,10)+'.json'; a.click();
-}
-
-/* Fonctions métier (Journaliers, Fournisseurs, Stock) */
-function filtrerSelect(){ var q=$('rechercheFiche').value.toLowerCase().trim(), sel=$('selectJournalier'); var actifs=journaliers.filter(function(j){return !j.archive && (!q || j.nom.toLowerCase().indexOf(q)>=0 || j.tache.toLowerCase().indexOf(q)>=0);}); sel.innerHTML=''; actifs.forEach(function(j){var o=document.createElement('option');o.value=j.id;o.textContent=j.nom+' — '+j.tache;sel.appendChild(o);}); chargerFiche(); }
-function filtrerSelectReleve(){ var q=$('rechercheReleve').value.toLowerCase().trim(), sel=$('selectReleve'); var actifs=journaliers.filter(function(j){return !j.archive && (!q || j.nom.toLowerCase().indexOf(q)>=0 || j.tache.toLowerCase().indexOf(q)>=0);}); sel.innerHTML=''; actifs.forEach(function(j){var o=document.createElement('option');o.value=j.id;o.textContent=j.nom+' — '+j.tache;sel.appendChild(o);}); afficherReleve(); }
-function remplirSelectJournalier(){ var sel=$('selectJournalier'), c=sel.value; sel.innerHTML=''; var actifs=journaliers.filter(function(j){return !j.archive;}); actifs.forEach(function(j){var o=document.createElement('option');o.value=j.id;o.textContent=j.nom+' — '+j.tache;sel.appendChild(o);}); if(c && actifs.some(function(j){return j.id==c;})) sel.value=c; else if(actifs[0]) sel.value=actifs[0].id; }
-function remplirSelectReleve(){ var sel=$('selectReleve'), c=sel.value; sel.innerHTML=''; var actifs=journaliers.filter(function(j){return !j.archive;}); actifs.forEach(function(j){var o=document.createElement('option');o.value=j.id;o.textContent=j.nom+' — '+j.tache;sel.appendChild(o);}); if(c && actifs.some(function(j){return j.id==c;})) sel.value=c; else if(actifs[0]) sel.value=actifs[0].id; }
-function calculArrieres(jid,m,a){ var cfg=configs[jid]||{montantJour:5000}, arr=0, dm={}; pointages.filter(function(p){return p.journalierId===jid;}).forEach(function(p){var pf=p.date.substring(0,7);dm[pf]=(dm[pf]||0)+p.valeur;}); var pref=a+'-'+pad2(m+1); Object.keys(dm).forEach(function(pf){if(pf>=pref)return; var ac=acomptes.filter(function(x){return x.journalierId===jid && x.date.substring(0,7)===pf;}).reduce(function(s,x){return s+x.montant;},0); var sol=dm[pf]*cfg.montantJour-ac; if(sol>0) arr+=sol;}); return arr; }
-function chargerFiche(){
+/* ============ ACOMPTES AVEC COULEUR SIGNATURE ============ */
+var sigCanvasA=null, sigCtxA=null, sigDrawingA=false, sigHasDataA=false;
+function ouvrirModalAcomptes(){
   var jid=parseInt($('selectJournalier').value), j=journaliers.find(function(x){return x.id===jid;});
-  if(!j){ $('infoNom').textContent='—'; $('infoTache').textContent='—'; $('theadPointage').innerHTML=''; $('corpsPointage').innerHTML=''; $('tfootPointage').innerHTML=''; return; }
-  $('infoNom').textContent=j.nom; $('infoTache').textContent=j.tache;
-  var cfg=configs[jid]||{montantJour:5000}; if(document.activeElement!==$('pMontantJour')) $('pMontantJour').value=cfg.montantJour;
-  var mois=parseInt($('pMois').value), annee=parseInt($('pAnnee').value), nbJours=new Date(annee,mois+1,0).getDate(), nj=['D','L','M','M','J','V','S'];
-  var th='<tr><th>JOURNALIER</th><th>TÂCHE</th>';
-  for(var d=1;d<=nbJours;d++){ var js=new Date(annee,mois,d).getDay(); th+='<th class="'+(js===0||js===6?'weekend':'')+'">'+nj[js]+'<br>'+d+'</th>'; }
-  th+='<th>TOTAL</th><th>MONTANT</th><th>SOLDE</th></tr>'; $('theadPointage').innerHTML=th;
-  var tb='<tr><td class="nom-cell">'+j.nom+'</td><td class="tache-cell">'+j.tache+'</td>', totJ=0;
-  for(var d=1;d<=nbJours;d++){ var ds=annee+'-'+pad2(mois+1)+'-'+pad2(d); var p=pointages.find(function(x){return x.journalierId===jid && x.date===ds;}); var v=p?p.valeur:''; if(p) totJ+=p.valeur; tb+='<td><input type="number" step="0.5" min="0" max="1" value="'+v+'" onchange="setPointage(\''+ds+'\',this.value)"></td>'; }
-  var mj=parseFloat($('pMontantJour').value)||0, mont=totJ*mj;
-  var ac=acomptes.filter(function(a){return a.journalierId===jid && a.date.substring(0,7)===annee+'-'+pad2(mois+1);}).reduce(function(s,a){return s+a.montant;},0);
-  var sol=mont-ac, arr=calculArrieres(jid,mois,annee);
-  tb+='<td class="total-cell">'+fmt(totJ)+'</td><td class="montant-cell">'+fmt(mont)+'</td><td class="solde-cell">'+fmt(sol)+'</td></tr>';
-  $('corpsPointage').innerHTML=tb;
-  $('tfootPointage').innerHTML='<tr class="total"><td colspan="'+(nbJours+2)+'">TOTAL</td><td class="total-total">'+fmt(totJ)+'</td><td class="total-montant">'+fmt(mont)+'</td><td class="total-solde">'+fmt(sol)+'</td></tr>';
-  $('resumeMontant').textContent=mt(mont); $('resumeAcompte').textContent=mt(ac); $('resumeSolde').textContent=mt(sol); $('resumeArrieres').textContent=mt(arr); $('resumeStatut').textContent=mt(arr+sol);
-  $('observation').value=obsJ[jid]||'';
+  var pref=$('pAnnee').value+'-'+pad2(parseInt($('pMois').value)+1);
+  var list=acomptes.filter(function(a){return a.journalierId===jid && a.date.substring(0,7)===pref;});
+  var h='<h3>💰 Acomptes — '+j.nom+'</h3><label>Date</label><input type="date" id="acDate" value="'+new Date().toISOString().slice(0,10)+'"><label>Montant</label><input type="number" id="acMontant" value="0"><label>Note</label><input id="acNote">';
+  h+='<div class="signature-container"><label>✍️ Signature (couleur)</label><div class="sig-colors-bar" id="sigColorsA">';
+  ['#1e3a5f','#000000','#e30613','#008000','#6b21a8'].forEach(function(col){
+    h+='<button type="button" class="sig-swatch '+(couleurSigA===col?'active':'')+'" style="background:'+col+';" data-color="'+col+'" onclick="setCouleurSignature(\'A\',\''+col+'\',this)"></button>';
+  });
+  h+='<input type="color" id="sigColorPickerA" class="sig-color-picker" value="'+couleurSigA+'" onchange="setCouleurSignature(\'A\',this.value,null)"></div>';
+  h+='<div class="signature-canvas-wrapper"><canvas id="sigCanvasA" class="signature-canvas"></canvas><div class="signature-placeholder" id="sigPlaceholderA">Signez ici</div></div>';
+  h+='<div class="signature-actions"><button class="btn gris" onclick="effacerSignatureA()">🗑️ Effacer</button></div></div>';
+  h+='<button class="btn vert full" style="margin-top:10px;" onclick="ajouterAcompte('+jid+')">➕ Ajouter</button><div style="margin-top:10px;">';
+  list.forEach(function(a){h+='<div class="acompte-ligne"><span>'+formaterDate(a.date)+' — '+mt(a.montant)+(a.signature?' <img src="'+a.signature+'" class="sig-thumb">':'')+'</span><button class="btn small rouge" onclick="supprimerAcompte('+a.id+')">🗑️</button></div>';});
+  h+='</div><button class="btn gris full" style="margin-top:10px;" onclick="fermerModal()">Fermer</button>';
+  $('modalContent').innerHTML=h; $('modal').classList.add('active');
+  setTimeout(initSignatureA, 80);
 }
-function setPointage(ds,val){ var jid=parseInt($('selectJournalier').value); var v=Math.max(0,Math.min(1,parseFloat(val)||0)); var idx=pointages.findIndex(function(p){return p.journalierId===jid && p.date===ds;}); if(v===0){if(idx>=0)pointages.splice(idx,1);}else if(idx>=0)pointages[idx].valeur=v;else pointages.push({id:Date.now()+Math.random(),journalierId:jid,date:ds,valeur:v}); sauverTout(); chargerFiche(); }
-function sauverMontantJour(){ var jid=parseInt($('selectJournalier').value); configs[jid]={montantJour:parseFloat($('pMontantJour').value)||0}; sauverTout(); chargerFiche(); msg('msgF','✅ Tarif enregistré',true); }
-function ouvrirModalNouveauJournalier(){ $('modalContent').innerHTML='<h3>➕ Nouveau journalier</h3><label>Nom *</label><input id="njNom"><label>Tâche *</label><input id="njTache"><label>Téléphone</label><input id="njTel"><label>Tarif/jour</label><input type="number" id="njMontant" value="5000"><div style="margin-top:12px;display:flex;gap:6px;"><button class="btn vert" onclick="validerNJ()">Créer</button><button class="btn gris" onclick="fermerModal()">Annuler</button></div>'; $('modal').classList.add('active'); }
-function validerNJ(){ var nom=$('njNom').value.trim(), tache=$('njTache').value.trim(); if(!nom||!tache)return; var id=Date.now(); journaliers.push({id:id,nom:nom,tache:tache,tel:$('njTel').value.trim(),archive:false}); configs[id]={montantJour:parseFloat($('njMontant').value)||5000}; sauverTout(); fermerModal(); remplirSelectJournalier(); $('selectJournalier').value=id; chargerFiche(); }
-function ouvrirModalAcomptes(){ var jid=parseInt($('selectJournalier').value), j=journaliers.find(function(x){return x.id===jid;}); var pref=$('pAnnee').value+'-'+pad2(parseInt($('pMois').value)+1); var list=acomptes.filter(function(a){return a.journalierId===jid && a.date.substring(0,7)===pref;}); var h='<h3>💰 Acomptes — '+j.nom+'</h3><label>Date</label><input type="date" id="acDate" value="'+new Date().toISOString().slice(0,10)+'"><label>Montant</label><input type="number" id="acMontant" value="0"><label>Note</label><input id="acNote"><button class="btn vert full" style="margin-top:10px;" onclick="ajouterAcompte('+jid+')">➕ Ajouter</button><div style="margin-top:12px;">'; list.forEach(function(a){h+='<div class="acompte-ligne"><span>'+formaterDate(a.date)+' — '+mt(a.montant)+'</span><button class="btn small rouge" onclick="supprimerAcompte('+a.id+')">🗑️</button></div>';}); h+='</div><button class="btn gris full" style="margin-top:10px;" onclick="fermerModal()">Fermer</button>'; $('modalContent').innerHTML=h; $('modal').classList.add('active'); }
-function ajouterAcompte(jid){ var m=parseFloat($('acMontant').value)||0; if(m<=0)return; acomptes.push({id:Date.now(),journalierId:jid,date:$('acDate').value,montant:m,note:$('acNote').value.trim()}); sauverTout(); ouvrirModalAcomptes(); chargerFiche(); renderListe(); }
-function supprimerAcompte(id){ acomptes=acomptes.filter(function(a){return a.id!==id;}); sauverTout(); ouvrirModalAcomptes(); chargerFiche(); renderListe(); }
-function supprimerJournalierFiche(){ var jid=parseInt($('selectJournalier').value), j=journaliers.find(function(x){return x.id===jid;}); if(j && confirm('Archiver '+j.nom+' ?')){j.archive=true;sauverTout();remplirSelectJournalier();chargerFiche();} }
-function ajouterJournalierListe(){ var nom=$('pNom').value.trim(), tache=$('pTache').value.trim(); if(!nom||!tache){msg('msgP','Nom et tâche requis',false);return;} var id=Date.now(); journaliers.push({id:id,nom:nom,tache:tache,tel:$('pTel').value.trim(),archive:false}); configs[id]={montantJour:parseFloat($('pMontantInit').value)||5000}; sauverTout(); $('pNom').value='';$('pTache').value='';$('pTel').value=''; renderListe(); remplirSelectJournalier(); }
-function renderListe(){ var tb=$('corpsListe'); tb.innerHTML=''; var q=($('rechercheListe').value||'').toLowerCase().trim(), mois=parseInt($('pMois').value), annee=parseInt($('pAnnee').value), pref=annee+'-'+pad2(mois+1); journaliers.filter(function(j){return !j.archive && (!q||j.nom.toLowerCase().indexOf(q)>=0||j.tache.toLowerCase().indexOf(q)>=0);}).forEach(function(j){ var cfg=configs[j.id]||{montantJour:5000}; var jours=pointages.filter(function(p){return p.journalierId===j.id && p.date.substring(0,7)===pref;}).reduce(function(s,p){return s+p.valeur;},0); var mont=jours*cfg.montantJour; var ac=acomptes.filter(function(a){return a.journalierId===j.id && a.date.substring(0,7)===pref;}).reduce(function(s,a){return s+a.montant;},0); var sol=mont-ac, arr=calculArrieres(j.id,mois,annee), td=arr+sol; tb.innerHTML+='<tr><td>'+j.nom+'</td><td>'+j.tache+'</td><td>'+(j.tel||'—')+'</td><td>'+mt(cfg.montantJour)+'</td><td>'+fmt(jours)+'</td><td>'+fmt(mont)+'</td><td>'+fmt(ac)+'</td><td>'+fmt(sol)+'</td><td>'+fmt(arr)+'</td><td><b>'+fmt(td)+'</b></td><td>'+(td<=0?'<span class="badge ok">OK</span>':'<span class="badge impaye">Dû</span>')+'</td><td><button class="btn small bleu" onclick="voirFicheJournalier('+j.id+')">👁️</button></td></tr>'; }); }
-function voirFicheJournalier(id){ remplirSelectJournalier(); $('selectJournalier').value=id; afficherPageJ('fiche'); chargerFiche(); }
-function afficherReleve(){ var jid=parseInt($('selectReleve').value), j=journaliers.find(function(x){return x.id===jid;}); if(!j)return; var mois=parseInt($('rMois').value), annee=parseInt($('rAnnee').value), nb=new Date(annee,mois+1,0).getDate(), cfg=configs[jid]||{montantJour:5000}, h='<table class="liste"><thead><tr><th>Date</th><th>Pointage</th><th>Montant</th></tr></thead><tbody>', tot=0; for(var d=1;d<=nb;d++){var ds=annee+'-'+pad2(mois+1)+'-'+pad2(d);var p=pointages.find(function(x){return x.journalierId===jid && x.date===ds;});var v=p?p.valeur:0;tot+=v;h+='<tr><td>'+pad2(d)+'/'+pad2(mois+1)+'/'+annee+'</td><td>'+v+'</td><td>'+mt(v*cfg.montantJour)+'</td></tr>';} $('zoneReleve').innerHTML=h+'</tbody></table><div class="totaux"><div>Total : '+fmt(tot)+' j</div></div>'; }
-function afficherRapportJ(t){ var pref=$('pAnnee').value+'-'+pad2(parseInt($('pMois').value)+1); var h='<table class="liste"><thead><tr><th>Nom</th><th>Jours</th><th>Tarif</th><th>Montant</th></tr></thead><tbody>'; journaliers.filter(function(j){return !j.archive;}).forEach(function(j){var cfg=configs[j.id]||{montantJour:5000};var jours=pointages.filter(function(p){return p.journalierId===j.id && p.date.substring(0,7)===pref;}).reduce(function(s,p){return s+p.valeur;},0);h+='<tr><td>'+j.nom+'</td><td>'+fmt(jours)+'</td><td>'+mt(cfg.montantJour)+'</td><td>'+mt(jours*cfg.montantJour)+'</td></tr>';}); $('zoneRapport').innerHTML=h+'</tbody></table>'; }
-function envoyerWhatsAppJ(){ var j=journaliers.find(function(x){return x.id===parseInt($('selectJournalier').value);}); if(j) window.open('https://wa.me/?text='+encodeURIComponent('*Fiche '+j.nom+'* - Total: '+$('resumeStatut').textContent),'_blank'); }
-function envoyerRapportWhatsAppJ(){ window.open('https://wa.me/?text='+encodeURIComponent($('zoneRapport').innerText),'_blank'); }
-function exporterWordJ(){ var b=new Blob(['\ufeff',$('zoneFiche').outerHTML],{type:'application/msword'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='fiche_journalier.doc'; a.click(); }
-function exporterRapportWordJ(){ var b=new Blob(['\ufeff',$('zoneRapport').innerHTML],{type:'application/msword'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='rapport_journaliers.doc'; a.click(); }
-function sauvegarderObservation(){ var jid=parseInt($('selectJournalier').value); if(jid){obsJ[jid]=$('observation').value;sauverTout();alert('Sauvegardé ✅');} }
+function initSignatureA(){
+  sigCanvasA=$('sigCanvasA'); if(!sigCanvasA)return; sigCtxA=sigCanvasA.getContext('2d'); ajusterTailleCanvas(sigCanvasA);
+  sigCtxA.strokeStyle=couleurSigA; sigCtxA.lineWidth=2.5; sigCtxA.lineCap='round'; sigCtxA.lineJoin='round'; sigHasDataA=false;
+  sigCanvasA.onmousedown=function(e){e.preventDefault();sigDrawingA=true;sigHasDataA=true;sigCtxA.strokeStyle=couleurSigA;var r=sigCanvasA.getBoundingClientRect();sigCtxA.beginPath();sigCtxA.moveTo(e.clientX-r.left,e.clientY-r.top);$('sigPlaceholderA').classList.add('hidden');};
+  sigCanvasA.onmousemove=function(e){if(!sigDrawingA)return;var r=sigCanvasA.getBoundingClientRect();sigCtxA.lineTo(e.clientX-r.left,e.clientY-r.top);sigCtxA.stroke();};
+  sigCanvasA.onmouseup=function(){sigDrawingA=false;};
+  sigCanvasA.ontouchstart=function(e){e.preventDefault();sigDrawingA=true;sigHasDataA=true;sigCtxA.strokeStyle=couleurSigA;var r=sigCanvasA.getBoundingClientRect(),t=e.touches[0];sigCtxA.beginPath();sigCtxA.moveTo(t.clientX-r.left,t.clientY-r.top);$('sigPlaceholderA').classList.add('hidden');};
+  sigCanvasA.ontouchmove=function(e){if(!sigDrawingA)return;e.preventDefault();var r=sigCanvasA.getBoundingClientRect(),t=e.touches[0];sigCtxA.lineTo(t.clientX-r.left,t.clientY-r.top);sigCtxA.stroke();};
+  sigCanvasA.ontouchend=function(){sigDrawingA=false;};
+}
+function effacerSignatureA(){if(!sigCanvasA)return;ajusterTailleCanvas(sigCanvasA);sigCtxA.strokeStyle=couleurSigA;sigCtxA.lineWidth=2.5;sigCtxA.lineCap='round';sigCtxA.lineJoin='round';sigHasDataA=false;$('sigPlaceholderA').classList.remove('hidden');}
+function ajouterAcompte(jid){var m=parseFloat($('acMontant').value)||0;if(m<=0)return;var sig=(sigHasDataA&&sigCanvasA)?sigCanvasA.toDataURL('image/png'):'';acomptes.push({id:Date.now(),journalierId:jid,date:$('acDate').value,montant:m,note:$('acNote').value.trim(),signature:sig});sauverTout();ouvrirModalAcomptes();chargerFiche();renderListe();}
+function supprimerAcompte(id){acomptes=acomptes.filter(function(a){return a.id!==id;});sauverTout();ouvrirModalAcomptes();chargerFiche();renderListe();}
 
-function filtrerSelectFournisseur(){ var q=$('rechercheFournisseur').value.toLowerCase().trim(), sel=$('selectFournisseur'); var actifs=fournisseurs.filter(function(f){return !f.archive && (!q||f.nom.toLowerCase().indexOf(q)>=0);}); sel.innerHTML=''; actifs.forEach(function(f){var o=document.createElement('option');o.value=f.id;o.textContent=f.nom;sel.appendChild(o);}); chargerFicheF(); }
-function filtrerSelectReleveF(){ var q=$('rechercheReleveF').value.toLowerCase().trim(), sel=$('selectReleveF'); var actifs=fournisseurs.filter(function(f){return !f.archive && (!q||f.nom.toLowerCase().indexOf(q)>=0);}); sel.innerHTML=''; actifs.forEach(function(f){var o=document.createElement('option');o.value=f.id;o.textContent=f.nom;sel.appendChild(o);}); afficherReleveF(); }
-function remplirSelectFournisseur(){ var sel=$('selectFournisseur'), c=sel.value; sel.innerHTML=''; var actifs=fournisseurs.filter(function(f){return !f.archive;}); actifs.forEach(function(f){var o=document.createElement('option');o.value=f.id;o.textContent=f.nom;sel.appendChild(o);}); if(c && actifs.some(function(f){return f.id==c;})) sel.value=c; else if(actifs[0]) sel.value=actifs[0].id; }
-function remplirSelectReleveF(){ var sel=$('selectReleveF'), c=sel.value; sel.innerHTML=''; var actifs=fournisseurs.filter(function(f){return !f.archive;}); actifs.forEach(function(f){var o=document.createElement('option');o.value=f.id;o.textContent=f.nom;sel.appendChild(o);}); if(c && actifs.some(function(f){return f.id==c;})) sel.value=c; else if(actifs[0]) sel.value=actifs[0].id; }
-function chargerFicheF(){ var fid=parseInt($('selectFournisseur').value), f=fournisseurs.find(function(x){return x.id===fid;}); if(!f){$('infoFNom').textContent='—';$('infoFTel').textContent='—';$('corpsFournitures').innerHTML='';return;} $('infoFNom').textContent=f.nom;$('infoFTel').textContent=f.tel||'—'; var fours=fournitures.filter(function(x){return x.fournisseurId===fid;}); var tT=0,tA=0,tS=0,h=''; fours.forEach(function(x){var t=x.qte*x.pu,s=t-x.acompte;tT+=t;tA+=x.acompte;tS+=s;h+='<tr><td>'+formaterDate(x.date)+'</td><td>'+x.produit+'</td><td>'+x.unite+'</td><td>'+fmt(x.qte)+'</td><td>'+fmt(x.pu)+'</td><td class="col-total">'+fmt(t)+'</td><td class="col-acompte">'+fmt(x.acompte)+'</td><td class="col-solde">'+fmt(s)+'</td><td>'+(x.signature?'<img src="'+x.signature+'" class="sig-thumb">':'—')+'</td><td><button class="btn small rouge" onclick="supprimerFourniture('+x.id+')">🗑️</button></td></tr>';}); $('corpsFournitures').innerHTML=h; $('fTotalTotal').textContent=fmt(tT);$('fTotalAcompte').textContent=fmt(tA);$('fTotalSolde').textContent=fmt(tS); $('fResumeTotal').textContent=mt(tT);$('fResumeAcompte').textContent=mt(tA);$('fResumeSolde').textContent=mt(tS); $('fObservation').value=obsF[fid]||''; }
-function ajouterFourniture(){ var fid=parseInt($('selectFournisseur').value), f=fournisseurs.find(function(x){return x.id===fid;}); var p=$('fProduit').value.trim(), u=$('fUnite').value, q=parseFloat($('fQte').value)||0, pu=parseFloat($('fPU').value)||0, ac=parseFloat($('fAcompte').value)||0; if(!f||!p||q<=0||pu<=0){msg('msgFF','Champs invalides',false);return;} fournitures.push({id:Date.now(),fournisseurId:fid,date:$('fDate').value,produit:p,unite:u,qte:q,pu:pu,acompte:ac,signature:obtenirSignatureF()}); entrerStockAuto(p,u,q,pu,'Fournisseur '+f.nom); sauverTout(); $('fProduit').value='';$('fQte').value=1;$('fPU').value=0;$('fAcompte').value=0; effacerSignatureF(); msg('msgFF','✅ Ajouté',true); chargerFicheF(); renderListeF(); }
-function supprimerFourniture(id){ fournitures=fournitures.filter(function(x){return x.id!==id;}); sauverTout(); chargerFicheF(); renderListeF(); }
-function ouvrirModalNouveauFournisseur(){ $('modalContent').innerHTML='<h3>➕ Nouveau fournisseur</h3><label>Nom *</label><input id="nfNom"><label>Téléphone</label><input id="nfTel"><div style="margin-top:12px;display:flex;gap:6px;"><button class="btn vert" onclick="validerNF()">Créer</button><button class="btn gris" onclick="fermerModal()">Annuler</button></div>'; $('modal').classList.add('active'); }
-function validerNF(){ var nom=$('nfNom').value.trim(); if(!nom)return; var id=Date.now(); fournisseurs.push({id:id,nom:nom,tel:$('nfTel').value.trim(),archive:false}); sauverTout(); fermerModal(); remplirSelectFournisseur(); $('selectFournisseur').value=id; chargerFicheF(); }
-function supprimerFournisseurFiche(){ var fid=parseInt($('selectFournisseur').value), f=fournisseurs.find(function(x){return x.id===fid;}); if(f && confirm('Archiver '+f.nom+' ?')){f.archive=true;sauverTout();remplirSelectFournisseur();chargerFicheF();} }
-function ajouterFournisseurListe(){ var nom=$('fNomInit').value.trim(); if(!nom){msg('msgFP','Nom requis',false);return;} fournisseurs.push({id:Date.now(),nom:nom,tel:$('fTelInit').value.trim(),archive:false}); sauverTout(); $('fNomInit').value='';$('fTelInit').value=''; renderListeF(); remplirSelectFournisseur(); }
-function renderListeF(){ var tb=$('corpsListeF'); tb.innerHTML=''; var q=($('rechercheListeF').value||'').toLowerCase().trim(); fournisseurs.filter(function(f){return !f.archive && (!q||f.nom.toLowerCase().indexOf(q)>=0);}).forEach(function(f){ var fs=fournitures.filter(function(x){return x.fournisseurId===f.id;}); var t=0,a=0; fs.forEach(function(x){t+=x.qte*x.pu;a+=x.acompte;}); tb.innerHTML+='<tr><td>'+f.nom+'</td><td>'+(f.tel||'—')+'</td><td>'+fs.length+'</td><td>'+fmt(t)+'</td><td>'+fmt(a)+'</td><td><b>'+fmt(t-a)+'</b></td><td>'+(t-a<=0&&t>0?'<span class="badge ok">Payé</span>':'<span class="badge impaye">Dû</span>')+'</td><td><button class="btn small bleu" onclick="voirFicheFournisseur('+f.id+')">👁️</button></td></tr>'; }); }
-function voirFicheFournisseur(id){ $('selectFournisseur').value=id; afficherPageF('fiche'); chargerFicheF(); }
-function afficherReleveF(){ var fid=parseInt($('selectReleveF').value), f=fournisseurs.find(function(x){return x.id===fid;}); if(!f)return; var pref=$('rAnneeF').value+'-'+pad2(parseInt($('rMoisF').value)+1); var fs=fournitures.filter(function(x){return x.fournisseurId===fid && x.date.substring(0,7)===pref;}); var h='<table class="liste"><thead><tr><th>Date</th><th>Produit</th><th>Total</th><th>Solde</th></tr></thead><tbody>'; fs.forEach(function(x){var t=x.qte*x.pu;h+='<tr><td>'+formaterDate(x.date)+'</td><td>'+x.produit+'</td><td>'+mt(t)+'</td><td>'+mt(t-x.acompte)+'</td></tr>';}); $('zoneReleveF').innerHTML=h+'</tbody></table>'; }
-function afficherRapportF(){ var h='<table class="liste"><thead><tr><th>Fournisseur</th><th>Achats</th><th>Solde</th></tr></thead><tbody>'; fournisseurs.filter(function(f){return !f.archive;}).forEach(function(f){var fs=fournitures.filter(function(x){return x.fournisseurId===f.id;}); var t=0,a=0; fs.forEach(function(x){t+=x.qte*x.pu;a+=x.acompte;}); h+='<tr><td>'+f.nom+'</td><td>'+mt(t)+'</td><td>'+mt(t-a)+'</td></tr>';}); $('zoneRapportF').innerHTML=h+'</tbody></table>'; }
-function envoyerWhatsAppF(){ var f=fournisseurs.find(function(x){return x.id===parseInt($('selectFournisseur').value);}); if(f) window.open('https://wa.me/?text='+encodeURIComponent('*Fournisseur '+f.nom+'* - Solde: '+$('fResumeSolde').textContent),'_blank'); }
-function envoyerRapportWhatsAppF(){ window.open('https://wa.me/?text='+encodeURIComponent($('zoneRapportF').innerText),'_blank'); }
-function exporterWordF(){ var b=new Blob(['\ufeff',$('zoneFicheF').outerHTML],{type:'application/msword'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='fiche_fournisseur.doc'; a.click(); }
-function exporterRapportWordF(){ var b=new Blob(['\ufeff',$('zoneRapportF').innerHTML],{type:'application/msword'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='rapport_fournisseurs.doc'; a.click(); }
-function sauvegarderObservationF(){ var fid=parseInt($('selectFournisseur').value); if(fid){obsF[fid]=$('fObservation').value;sauverTout();alert('Sauvegardé ✅');} }
+/* ============ FONCTIONS MÉTIER ============ */
+function filtrerSelect(){var q=$('rechercheFiche').value.toLowerCase().trim(),sel=$('selectJournalier');var a=journaliers.filter(function(j){return !j.archive&&(!q||j.nom.toLowerCase().indexOf(q)>=0||j.tache.toLowerCase().indexOf(q)>=0);});sel.innerHTML='';a.forEach(function(j){var o=document.createElement('option');o.value=j.id;o.textContent=j.nom+' — '+j.tache;sel.appendChild(o);});chargerFiche();}
+function filtrerSelectReleve(){var q=$('rechercheReleve').value.toLowerCase().trim(),sel=$('selectReleve');var a=journaliers.filter(function(j){return !j.archive&&(!q||j.nom.toLowerCase().indexOf(q)>=0||j.tache.toLowerCase().indexOf(q)>=0);});sel.innerHTML='';a.forEach(function(j){var o=document.createElement('option');o.value=j.id;o.textContent=j.nom+' — '+j.tache;sel.appendChild(o);});afficherReleve();}
+function remplirSelectJournalier(){var sel=$('selectJournalier'),c=sel.value;sel.innerHTML='';var a=journaliers.filter(function(j){return !j.archive;});a.forEach(function(j){var o=document.createElement('option');o.value=j.id;o.textContent=j.nom+' — '+j.tache;sel.appendChild(o);});if(c&&a.some(function(j){return j.id==c;}))sel.value=c;else if(a[0])sel.value=a[0].id;}
+function remplirSelectReleve(){var sel=$('selectReleve'),c=sel.value;sel.innerHTML='';var a=journaliers.filter(function(j){return !j.archive;});a.forEach(function(j){var o=document.createElement('option');o.value=j.id;o.textContent=j.nom+' — '+j.tache;sel.appendChild(o);});if(c&&a.some(function(j){return j.id==c;}))sel.value=c;else if(a[0])sel.value=a[0].id;}
+function calculArrieres(jid,m,a){var cfg=configs[jid]||{montantJour:5000},arr=0,dm={};pointages.filter(function(p){return p.journalierId===jid;}).forEach(function(p){var pf=p.date.substring(0,7);dm[pf]=(dm[pf]||0)+p.valeur;});var pref=a+'-'+pad2(m+1);Object.keys(dm).forEach(function(pf){if(pf>=pref)return;var ac=acomptes.filter(function(x){return x.journalierId===jid&&x.date.substring(0,7)===pf;}).reduce(function(s,x){return s+x.montant;},0);var sol=dm[pf]*cfg.montantJour-ac;if(sol>0)arr+=sol;});return arr;}
+function chargerFiche(){var jid=parseInt($('selectJournalier').value),j=journaliers.find(function(x){return x.id===jid;});if(!j){$('infoNom').textContent='—';$('infoTache').textContent='—';$('theadPointage').innerHTML='';$('corpsPointage').innerHTML='';$('tfootPointage').innerHTML='';return;}$('infoNom').textContent=j.nom;$('infoTache').textContent=j.tache;var cfg=configs[jid]||{montantJour:5000};if(document.activeElement!==$('pMontantJour'))$('pMontantJour').value=cfg.montantJour;var mois=parseInt($('pMois').value),annee=parseInt($('pAnnee').value),nb=new Date(annee,mois+1,0).getDate(),nj=['D','L','M','M','J','V','S'];var th='<tr><th>JOURNALIER</th><th>TÂCHE</th>';for(var d=1;d<=nb;d++){var js=new Date(annee,mois,d).getDay();th+='<th class="'+(js===0||js===6?'weekend':'')+'">'+nj[js]+'<br>'+d+'</th>';}th+='<th>TOTAL</th><th>MONTANT</th><th>SOLDE</th></tr>';$('theadPointage').innerHTML=th;var tb='<tr><td class="nom-cell">'+j.nom+'</td><td class="tache-cell">'+j.tache+'</td>',totJ=0;for(var d=1;d<=nb;d++){var ds=annee+'-'+pad2(mois+1)+'-'+pad2(d);var p=pointages.find(function(x){return x.journalierId===jid&&x.date===ds;});var v=p?p.valeur:'';if(p)totJ+=p.valeur;tb+='<td><input type="number" step="0.5" min="0" max="1" value="'+v+'" onchange="setPointage(\''+ds+'\',this.value)"></td>';}var mj=parseFloat($('pMontantJour').value)||0,mont=totJ*mj,ac=acomptes.filter(function(a){return a.journalierId===jid&&a.date.substring(0,7)===annee+'-'+pad2(mois+1);}).reduce(function(s,a){return s+a.montant;},0),sol=mont-ac,arr=calculArrieres(jid,mois,annee);tb+='<td class="total-cell">'+fmt(totJ)+'</td><td class="montant-cell">'+fmt(mont)+'</td><td class="solde-cell">'+fmt(sol)+'</td></tr>';$('corpsPointage').innerHTML=tb;$('tfootPointage').innerHTML='<tr class="total"><td colspan="'+(nb+2)+'">TOTAL</td><td class="total-total">'+fmt(totJ)+'</td><td class="total-montant">'+fmt(mont)+'</td><td class="total-solde">'+fmt(sol)+'</td></tr>';$('resumeMontant').textContent=mt(mont);$('resumeAcompte').textContent=mt(ac);$('resumeSolde').textContent=mt(sol);$('resumeArrieres').textContent=mt(arr);$('resumeStatut').textContent=mt(arr+sol);$('observation').value=obsJ[jid]||'';}
+function setPointage(ds,val){var jid=parseInt($('selectJournalier').value),v=Math.max(0,Math.min(1,parseFloat(val)||0)),idx=pointages.findIndex(function(p){return p.journalierId===jid&&p.date===ds;});if(v===0){if(idx>=0)pointages.splice(idx,1);}else if(idx>=0)pointages[idx].valeur=v;else pointages.push({id:Date.now()+Math.random(),journalierId:jid,date:ds,valeur:v});sauverTout();chargerFiche();}
+function sauverMontantJour(){var jid=parseInt($('selectJournalier').value);configs[jid]={montantJour:parseFloat($('pMontantJour').value)||0};sauverTout();chargerFiche();msg('msgF','✅ Tarif enregistré',true);}
+function ouvrirModalNouveauJournalier(){$('modalContent').innerHTML='<h3>➕ Nouveau journalier</h3><label>Nom *</label><input id="njNom"><label>Tâche *</label><input id="njTache"><label>Téléphone</label><input id="njTel"><label>Tarif/jour</label><input type="number" id="njMontant" value="5000"><div style="margin-top:12px;display:flex;gap:6px;"><button class="btn vert" onclick="validerNJ()">Créer</button><button class="btn gris" onclick="fermerModal()">Annuler</button></div>';$('modal').classList.add('active');}
+function validerNJ(){var nom=$('njNom').value.trim(),tache=$('njTache').value.trim();if(!nom||!tache)return;var id=Date.now();journaliers.push({id:id,nom:nom,tache:tache,tel:$('njTel').value.trim(),archive:false});configs[id]={montantJour:parseFloat($('njMontant').value)||5000};sauverTout();fermerModal();remplirSelectJournalier();$('selectJournalier').value=id;chargerFiche();}
+function supprimerJournalierFiche(){var jid=parseInt($('selectJournalier').value),j=journaliers.find(function(x){return x.id===jid;});if(j&&confirm('Archiver '+j.nom+' ?')){j.archive=true;sauverTout();remplirSelectJournalier();chargerFiche();}}
+function ajouterJournalierListe(){var nom=$('pNom').value.trim(),tache=$('pTache').value.trim();if(!nom||!tache){msg('msgP','Nom et tâche requis',false);return;}var id=Date.now();journaliers.push({id:id,nom:nom,tache:tache,tel:$('pTel').value.trim(),archive:false});configs[id]={montantJour:parseFloat($('pMontantInit').value)||5000};sauverTout();$('pNom').value='';$('pTache').value='';$('pTel').value='';renderListe();remplirSelectJournalier();}
+function renderListe(){var tb=$('corpsListe');tb.innerHTML='';var q=($('rechercheListe').value||'').toLowerCase().trim(),pref=$('pAnnee').value+'-'+pad2(parseInt($('pMois').value)+1),m=parseInt($('pMois').value),a=parseInt($('pAnnee').value);journaliers.filter(function(j){return !j.archive&&(!q||j.nom.toLowerCase().indexOf(q)>=0||j.tache.toLowerCase().indexOf(q)>=0);}).forEach(function(j){var cfg=configs[j.id]||{montantJour:5000},jours=pointages.filter(function(p){return p.journalierId===j.id&&p.date.substring(0,7)===pref;}).reduce(function(s,p){return s+p.valeur;},0),mont=jours*cfg.montantJour,ac=acomptes.filter(function(x){return x.journalierId===j.id&&x.date.substring(0,7)===pref;}).reduce(function(s,x){return s+x.montant;},0),sol=mont-ac,arr=calculArrieres(j.id,m,a),td=arr+sol;tb.innerHTML+='<tr><td>'+j.nom+'</td><td>'+j.tache+'</td><td>'+(j.tel||'—')+'</td><td>'+mt(cfg.montantJour)+'</td><td>'+fmt(jours)+'</td><td>'+fmt(mont)+'</td><td>'+fmt(ac)+'</td><td>'+fmt(sol)+'</td><td>'+fmt(arr)+'</td><td><b>'+fmt(td)+'</b></td><td>'+(td<=0?'<span class="badge ok">OK</span>':'<span class="badge impaye">Dû</span>')+'</td><td><button class="btn small bleu" onclick="voirFicheJournalier('+j.id+')">👁️</button></td></tr>';});}
+function voirFicheJournalier(id){remplirSelectJournalier();$('selectJournalier').value=id;afficherPageJ('fiche');chargerFiche();}
+function afficherReleve(){var jid=parseInt($('selectReleve').value),j=journaliers.find(function(x){return x.id===jid;});if(!j)return;var mois=parseInt($('rMois').value),annee=parseInt($('rAnnee').value),nb=new Date(annee,mois+1,0).getDate(),cfg=configs[jid]||{montantJour:5000},h='<table class="liste"><thead><tr><th>Date</th><th>Pointage</th><th>Montant</th></tr></thead><tbody>';for(var d=1;d<=nb;d++){var ds=annee+'-'+pad2(mois+1)+'-'+pad2(d),p=pointages.find(function(x){return x.journalierId===jid&&x.date===ds;}),v=p?p.valeur:0;h+='<tr><td>'+pad2(d)+'/'+pad2(mois+1)+'/'+annee+'</td><td>'+v+'</td><td>'+mt(v*cfg.montantJour)+'</td></tr>';}$('zoneReleve').innerHTML=h+'</tbody></table>';}
+function afficherRapportJ(){var pref=$('pAnnee').value+'-'+pad2(parseInt($('pMois').value)+1),h='<table class="liste"><thead><tr><th>Nom</th><th>Jours</th><th>Montant</th></tr></thead><tbody>';journaliers.filter(function(j){return !j.archive;}).forEach(function(j){var cfg=configs[j.id]||{montantJour:5000},jours=pointages.filter(function(p){return p.journalierId===j.id&&p.date.substring(0,7)===pref;}).reduce(function(s,p){return s+p.valeur;},0);h+='<tr><td>'+j.nom+'</td><td>'+fmt(jours)+'</td><td>'+mt(jours*cfg.montantJour)+'</td></tr>';});$('zoneRapport').innerHTML=h+'</tbody></table>';}
+function envoyerWhatsAppJ(){var j=journaliers.find(function(x){return x.id===parseInt($('selectJournalier').value);});if(j)window.open('https://wa.me/?text='+encodeURIComponent('*Fiche '+j.nom+'* - Total: '+$('resumeStatut').textContent),'_blank');}
+function envoyerRapportWhatsAppJ(){window.open('https://wa.me/?text='+encodeURIComponent($('zoneRapport').innerText),'_blank');}
+function exporterWordJ(){var b=new Blob(['\ufeff',$('zoneFiche').outerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fiche_journalier.doc';a.click();}
+function exporterRapportWordJ(){var b=new Blob(['\ufeff',$('zoneRapport').innerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rapport_journaliers.doc';a.click();}
+function sauvegarderObservation(){var jid=parseInt($('selectJournalier').value);if(jid){obsJ[jid]=$('observation').value;sauverTout();alert('Sauvegardé ✅');}}
 
-function remplirSelectProduit(){ var sel=$('selectProduit'), c=sel.value; sel.innerHTML=''; var actifs=stocks.filter(function(s){return !s.archive;}); actifs.forEach(function(s){var o=document.createElement('option');o.value=s.id;o.textContent=s.produit+' ('+(s.unite||'')+')';sel.appendChild(o);}); if(c && actifs.some(function(s){return s.id==c;})) sel.value=c; else if(actifs[0]) sel.value=actifs[0].id; }
-function chargerFicheS(){ var sid=parseInt($('selectProduit').value), s=stocks.find(function(x){return x.id===sid;}); if(!s){$('infoSNomLabel').textContent='—';$('corpsMvts').innerHTML='';return;} $('infoSNomLabel').textContent=s.produit; var ini=stockInitialData[sid]||{qte:0,date:''}; $('stockInitial').textContent=fmt(ini.qte); $('dateInitiale').textContent=ini.date?formaterDate(ini.date):'—'; var mvts=mouvements.filter(function(m){return m.stockId===sid;}); var cum=Number(ini.qte)||0, tE=0, tS=0, h=''; mvts.forEach(function(m){if(m.type==='entree'){cum+=m.qte;tE+=m.qte;}else{cum-=m.qte;tS+=m.qte;} h+='<tr><td>'+formaterDate(m.date)+'</td><td class="col-entree">'+(m.type==='entree'?fmt(m.qte):'')+'</td><td class="col-sortie">'+(m.type==='sortie'?fmt(m.qte):'')+'</td><td class="col-reste">'+fmt(cum)+'</td><td>'+(m.motif||'')+'</td><td><button class="btn small rouge" onclick="supprimerMouvement('+m.id+')">🗑️</button></td></tr>';}); $('corpsMvts').innerHTML=h; $('sTotalEntrees').textContent=fmt(tE);$('sTotalSorties').textContent=fmt(tS);$('sTotalReste').textContent=fmt(cum);$('stockTheorique').textContent=fmt(cum); if(!$('stockPhysique').dataset.manuel) $('stockPhysique').value=cum; calculerEcart(); $('sObservation').value=obsS[sid]||''; }
-function calculerEcart(){ $('ecart').textContent=fmt((parseFloat($('stockPhysique').value)||0)-(parseFloat($('stockTheorique').textContent)||0)); }
-function ajouterMouvement(){ var sid=parseInt($('selectProduit').value), q=parseFloat($('mQte').value)||0; if(!sid||q<=0){msg('msgM','Invalide',false);return;} mouvements.push({id:Date.now(),stockId:sid,date:$('mDate').value,type:$('mType').value,qte:q,motif:$('mMotif').value.trim()}); sauverTout(); $('stockPhysique').dataset.manuel=''; chargerFicheS(); renderDepot(); }
-function supprimerMouvement(id){ if(!confirm('Supprimer ?')) return; mouvements=mouvements.filter(function(m){return m.id!==id;}); sauverTout(); $('stockPhysique').dataset.manuel=''; chargerFicheS(); renderDepot(); }
-function entrerStockAuto(p,u,q,pu,motif){ var s=stocks.find(function(x){return x.produit.toLowerCase()===p.toLowerCase() && !x.archive;}); if(!s){s={id:Date.now()+Math.random(),produit:p,unite:u,archive:false};stocks.push(s);stockInitialData[s.id]={qte:0,date:new Date().toISOString().slice(0,10)};} mouvements.push({id:Date.now()+Math.random(),stockId:s.id,date:new Date().toISOString().slice(0,10),type:'entree',qte:q,motif:motif}); sauverTout(); }
-function ouvrirModalNouveauProduit(){ $('modalContent').innerHTML='<h3>➕ Nouveau produit</h3><label>Désignation *</label><input id="npNom"><label>Unité</label><select id="npUnite"><option>Pièce</option><option>Sac</option><option>Kg</option><option>m³</option><option>Litre</option><option>Barre</option></select><label>Stock initial</label><input type="number" id="npInitial" value="0"><div style="margin-top:12px;display:flex;gap:6px;"><button class="btn vert" onclick="validerNP()">Créer</button><button class="btn gris" onclick="fermerModal()">Annuler</button></div>'; $('modal').classList.add('active'); }
-function validerNP(){ var nom=$('npNom').value.trim(); if(!nom)return; var id=Date.now(); stocks.push({id:id,produit:nom,unite:$('npUnite').value,archive:false}); stockInitialData[id]={qte:parseFloat($('npInitial').value)||0,date:new Date().toISOString().slice(0,10)}; sauverTout(); fermerModal(); remplirSelectProduit(); $('selectProduit').value=id; chargerFicheS(); renderDepot(); }
-function supprimerProduit(){ var sid=parseInt($('selectProduit').value), s=stocks.find(function(x){return x.id===sid;}); if(s && confirm('Archiver '+s.produit+' ?')){s.archive=true;sauverTout();remplirSelectProduit();chargerFicheS();} }
-function ajouterProduitDepot(){ var nom=$('sNomInit').value.trim(); if(!nom){msg('msgSP','Nom requis',false);return;} var id=Date.now(); stocks.push({id:id,produit:nom,unite:$('sUniteInit').value,archive:false}); stockInitialData[id]={qte:parseFloat($('sInitialInit').value)||0,date:$('sDateInit').value||new Date().toISOString().slice(0,10)}; sauverTout(); $('sNomInit').value=''; renderDepot(); remplirSelectProduit(); }
-function renderDepot(){ var tb=$('corpsDepot'); tb.innerHTML=''; stocks.filter(function(s){return !s.archive;}).forEach(function(s){ var ini=stockInitialData[s.id]||{qte:0}, e=0, so=0; mouvements.filter(function(m){return m.stockId===s.id;}).forEach(function(m){if(m.type==='entree')e+=m.qte;else so+=m.qte;}); var act=(Number(ini.qte)||0)+e-so; tb.innerHTML+='<tr><td>'+s.produit+'</td><td>'+s.unite+'</td><td>'+fmt(ini.qte)+'</td><td>'+fmt(e)+'</td><td>'+fmt(so)+'</td><td><b>'+fmt(act)+'</b></td><td>'+(act>0?'<span class="badge ok">OK</span>':'<span class="badge impaye">Épuisé</span>')+'</td><td><button class="btn small bleu" onclick="voirFicheS('+s.id+')">👁️</button></td></tr>'; }); }
-function voirFicheS(id){ remplirSelectProduit(); $('selectProduit').value=id; afficherPageS('fiche'); chargerFicheS(); }
-function afficherRapportS(){ var h='<table class="liste"><thead><tr><th>Produit</th><th>Stock actuel</th></tr></thead><tbody>'; stocks.filter(function(s){return !s.archive;}).forEach(function(s){var ini=stockInitialData[s.id]||{qte:0},e=0,so=0;mouvements.filter(function(m){return m.stockId===s.id;}).forEach(function(m){if(m.type==='entree')e+=m.qte;else so+=m.qte;});h+='<tr><td>'+s.produit+'</td><td><b>'+fmt((Number(ini.qte)||0)+e-so)+'</b></td></tr>';}); $('zoneRapportS').innerHTML=h+'</tbody></table>'; }
-function envoyerWhatsAppS(){ var s=stocks.find(function(x){return x.id===parseInt($('selectProduit').value);}); if(s) window.open('https://wa.me/?text='+encodeURIComponent('*Stock '+s.produit+'* - Reste: '+$('sTotalReste').textContent),'_blank'); }
-function envoyerRapportWhatsAppS(){ window.open('https://wa.me/?text='+encodeURIComponent($('zoneRapportS').innerText),'_blank'); }
-function exporterWordS(){ var b=new Blob(['\ufeff',$('zoneFicheS').outerHTML],{type:'application/msword'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='fiche_stock.doc'; a.click(); }
-function exporterRapportWordS(){ var b=new Blob(['\ufeff',$('zoneRapportS').innerHTML],{type:'application/msword'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='rapport_stock.doc'; a.click(); }
-function sauvegarderObservationS(){ var sid=parseInt($('selectProduit').value); if(sid){obsS[sid]=$('sObservation').value;sauverTout();alert('Sauvegardé ✅');} }
-function fermerModal(){ $('modal').classList.remove('active'); }
+function filtrerSelectFournisseur(){var q=$('rechercheFournisseur').value.toLowerCase().trim(),sel=$('selectFournisseur');var a=fournisseurs.filter(function(f){return !f.archive&&(!q||f.nom.toLowerCase().indexOf(q)>=0);});sel.innerHTML='';a.forEach(function(f){var o=document.createElement('option');o.value=f.id;o.textContent=f.nom;sel.appendChild(o);});chargerFicheF();}
+function filtrerSelectReleveF(){var q=$('rechercheReleveF').value.toLowerCase().trim(),sel=$('selectReleveF');var a=fournisseurs.filter(function(f){return !f.archive&&(!q||f.nom.toLowerCase().indexOf(q)>=0);});sel.innerHTML='';a.forEach(function(f){var o=document.createElement('option');o.value=f.id;o.textContent=f.nom;sel.appendChild(o);});afficherReleveF();}
+function remplirSelectFournisseur(){var sel=$('selectFournisseur'),c=sel.value;sel.innerHTML='';var a=fournisseurs.filter(function(f){return !f.archive;});a.forEach(function(f){var o=document.createElement('option');o.value=f.id;o.textContent=f.nom;sel.appendChild(o);});if(c&&a.some(function(f){return f.id==c;}))sel.value=c;else if(a[0])sel.value=a[0].id;}
+function remplirSelectReleveF(){var sel=$('selectReleveF'),c=sel.value;sel.innerHTML='';var a=fournisseurs.filter(function(f){return !f.archive;});a.forEach(function(f){var o=document.createElement('option');o.value=f.id;o.textContent=f.nom;sel.appendChild(o);});if(c&&a.some(function(f){return f.id==c;}))sel.value=c;else if(a[0])sel.value=a[0].id;}
+function chargerFicheF(){var fid=parseInt($('selectFournisseur').value),f=fournisseurs.find(function(x){return x.id===fid;});if(!f){$('infoFNom').textContent='—';$('infoFTel').textContent='—';$('corpsFournitures').innerHTML='';return;}$('infoFNom').textContent=f.nom;$('infoFTel').textContent=f.tel||'—';var fs=fournitures.filter(function(x){return x.fournisseurId===fid;}),tT=0,tA=0,tS=0,h='';fs.forEach(function(x){var t=x.qte*x.pu,s=t-x.acompte;tT+=t;tA+=x.acompte;tS+=s;h+='<tr><td>'+formaterDate(x.date)+'</td><td>'+x.produit+'</td><td>'+x.unite+'</td><td>'+fmt(x.qte)+'</td><td>'+fmt(x.pu)+'</td><td class="col-total">'+fmt(t)+'</td><td class="col-acompte">'+fmt(x.acompte)+'</td><td class="col-solde">'+fmt(s)+'</td><td>'+(x.signature?'<img src="'+x.signature+'" class="sig-thumb">':'—')+'</td><td><button class="btn small rouge" onclick="supprimerFourniture('+x.id+')">🗑️</button></td></tr>';});$('corpsFournitures').innerHTML=h;$('fTotalTotal').textContent=fmt(tT);$('fTotalAcompte').textContent=fmt(tA);$('fTotalSolde').textContent=fmt(tS);$('fResumeTotal').textContent=mt(tT);$('fResumeAcompte').textContent=mt(tA);$('fResumeSolde').textContent=mt(tS);$('fObservation').value=obsF[fid]||'';}
+function ajouterFourniture(){var fid=parseInt($('selectFournisseur').value),f=fournisseurs.find(function(x){return x.id===fid;}),p=$('fProduit').value.trim(),u=$('fUnite').value,q=parseFloat($('fQte').value)||0,pu=parseFloat($('fPU').value)||0,ac=parseFloat($('fAcompte').value)||0;if(!f||!p||q<=0||pu<=0){msg('msgFF','Champs invalides',false);return;}fournitures.push({id:Date.now(),fournisseurId:fid,date:$('fDate').value,produit:p,unite:u,qte:q,pu:pu,acompte:ac,signature:obtenirSignatureF()});entrerStockAuto(p,u,q,pu,'Fournisseur '+f.nom);sauverTout();$('fProduit').value='';$('fQte').value=1;$('fPU').value=0;$('fAcompte').value=0;effacerSignatureF();msg('msgFF','✅ Ajouté',true);chargerFicheF();renderListeF();}
+function supprimerFourniture(id){fournitures=fournitures.filter(function(x){return x.id!==id;});sauverTout();chargerFicheF();renderListeF();}
+function ouvrirModalNouveauFournisseur(){$('modalContent').innerHTML='<h3>➕ Nouveau fournisseur</h3><label>Nom *</label><input id="nfNom"><label>Téléphone</label><input id="nfTel"><div style="margin-top:12px;display:flex;gap:6px;"><button class="btn vert" onclick="validerNF()">Créer</button><button class="btn gris" onclick="fermerModal()">Annuler</button></div>';$('modal').classList.add('active');}
+function validerNF(){var nom=$('nfNom').value.trim();if(!nom)return;var id=Date.now();fournisseurs.push({id:id,nom:nom,tel:$('nfTel').value.trim(),archive:false});sauverTout();fermerModal();remplirSelectFournisseur();$('selectFournisseur').value=id;chargerFicheF();}
+function supprimerFournisseurFiche(){var fid=parseInt($('selectFournisseur').value),f=fournisseurs.find(function(x){return x.id===fid;});if(f&&confirm('Archiver '+f.nom+' ?')){f.archive=true;sauverTout();remplirSelectFournisseur();chargerFicheF();}}
+function ajouterFournisseurListe(){var nom=$('fNomInit').value.trim();if(!nom){msg('msgFP','Nom requis',false);return;}fournisseurs.push({id:Date.now(),nom:nom,tel:$('fTelInit').value.trim(),archive:false});sauverTout();$('fNomInit').value='';$('fTelInit').value='';renderListeF();remplirSelectFournisseur();}
+function renderListeF(){var tb=$('corpsListeF');tb.innerHTML='';var q=($('rechercheListeF').value||'').toLowerCase().trim();fournisseurs.filter(function(f){return !f.archive&&(!q||f.nom.toLowerCase().indexOf(q)>=0);}).forEach(function(f){var fs=fournitures.filter(function(x){return x.fournisseurId===f.id;}),t=0,a=0;fs.forEach(function(x){t+=x.qte*x.pu;a+=x.acompte;});tb.innerHTML+='<tr><td>'+f.nom+'</td><td>'+(f.tel||'—')+'</td><td>'+fs.length+'</td><td>'+fmt(t)+'</td><td>'+fmt(a)+'</td><td><b>'+fmt(t-a)+'</b></td><td>'+(t-a<=0&&t>0?'<span class="badge ok">Payé</span>':'<span class="badge impaye">Dû</span>')+'</td><td><button class="btn small bleu" onclick="voirFicheFournisseur('+f.id+')">👁️</button></td></tr>';});}
+function voirFicheFournisseur(id){$('selectFournisseur').value=id;afficherPageF('fiche');chargerFicheF();}
+function afficherReleveF(){var fid=parseInt($('selectReleveF').value),f=fournisseurs.find(function(x){return x.id===fid;});if(!f)return;var pref=$('rAnneeF').value+'-'+pad2(parseInt($('rMoisF').value)+1),fs=fournitures.filter(function(x){return x.fournisseurId===fid&&x.date.substring(0,7)===pref;}),h='<table class="liste"><thead><tr><th>Date</th><th>Produit</th><th>Total</th><th>Solde</th></tr></thead><tbody>';fs.forEach(function(x){var t=x.qte*x.pu;h+='<tr><td>'+formaterDate(x.date)+'</td><td>'+x.produit+'</td><td>'+mt(t)+'</td><td>'+mt(t-x.acompte)+'</td></tr>';});$('zoneReleveF').innerHTML=h+'</tbody></table>';}
+function afficherRapportF(){var h='<table class="liste"><thead><tr><th>Fournisseur</th><th>Achats</th><th>Solde</th></tr></thead><tbody>';fournisseurs.filter(function(f){return !f.archive;}).forEach(function(f){var fs=fournitures.filter(function(x){return x.fournisseurId===f.id;}),t=0,a=0;fs.forEach(function(x){t+=x.qte*x.pu;a+=x.acompte;});h+='<tr><td>'+f.nom+'</td><td>'+mt(t)+'</td><td>'+mt(t-a)+'</td></tr>';});$('zoneRapportF').innerHTML=h+'</tbody></table>';}
+function envoyerWhatsAppF(){var f=fournisseurs.find(function(x){return x.id===parseInt($('selectFournisseur').value);});if(f)window.open('https://wa.me/?text='+encodeURIComponent('*Fournisseur '+f.nom+'* - Solde: '+$('fResumeSolde').textContent),'_blank');}
+function envoyerRapportWhatsAppF(){window.open('https://wa.me/?text='+encodeURIComponent($('zoneRapportF').innerText),'_blank');}
+function exporterWordF(){var b=new Blob(['\ufeff',$('zoneFicheF').outerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fiche_fournisseur.doc';a.click();}
+function exporterRapportWordF(){var b=new Blob(['\ufeff',$('zoneRapportF').innerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rapport_fournisseurs.doc';a.click();}
+function sauvegarderObservationF(){var fid=parseInt($('selectFournisseur').value);if(fid){obsF[fid]=$('fObservation').value;sauverTout();alert('Sauvegardé ✅');}}
+
+function remplirSelectProduit(){var sel=$('selectProduit'),c=sel.value;sel.innerHTML='';var a=stocks.filter(function(s){return !s.archive;});a.forEach(function(s){var o=document.createElement('option');o.value=s.id;o.textContent=s.produit+' ('+(s.unite||'')+')';sel.appendChild(o);});if(c&&a.some(function(s){return s.id==c;}))sel.value=c;else if(a[0])sel.value=a[0].id;}
+function chargerFicheS(){var sid=parseInt($('selectProduit').value),s=stocks.find(function(x){return x.id===sid;});if(!s){$('infoSNomLabel').textContent='—';$('corpsMvts').innerHTML='';return;}$('infoSNomLabel').textContent=s.produit;var ini=stockInitialData[sid]||{qte:0,date:''};$('stockInitial').textContent=fmt(ini.qte);$('dateInitiale').textContent=ini.date?formaterDate(ini.date):'—';var mvts=mouvements.filter(function(m){return m.stockId===sid;}),cum=Number(ini.qte)||0,tE=0,tS=0,h='';mvts.forEach(function(m){if(m.type==='entree'){cum+=m.qte;tE+=m.qte;}else{cum-=m.qte;tS+=m.qte;}h+='<tr><td>'+formaterDate(m.date)+'</td><td class="col-entree">'+(m.type==='entree'?fmt(m.qte):'')+'</td><td class="col-sortie">'+(m.type==='sortie'?fmt(m.qte):'')+'</td><td class="col-reste">'+fmt(cum)+'</td><td>'+(m.motif||'')+'</td><td><button class="btn small rouge" onclick="supprimerMouvement('+m.id+')">🗑️</button></td></tr>';});$('corpsMvts').innerHTML=h;$('sTotalEntrees').textContent=fmt(tE);$('sTotalSorties').textContent=fmt(tS);$('sTotalReste').textContent=fmt(cum);$('stockTheorique').textContent=fmt(cum);if(!$('stockPhysique').dataset.manuel)$('stockPhysique').value=cum;calculerEcart();$('sObservation').value=obsS[sid]||'';}
+function calculerEcart(){$('ecart').textContent=fmt((parseFloat($('stockPhysique').value)||0)-(parseFloat($('stockTheorique').textContent)||0));}
+function ajouterMouvement(){var sid=parseInt($('selectProduit').value),q=parseFloat($('mQte').value)||0;if(!sid||q<=0){msg('msgM','Invalide',false);return;}mouvements.push({id:Date.now(),stockId:sid,date:$('mDate').value,type:$('mType').value,qte:q,motif:$('mMotif').value.trim()});sauverTout();$('stockPhysique').dataset.manuel='';chargerFicheS();renderDepot();}
+function supprimerMouvement(id){if(!confirm('Supprimer ?'))return;mouvements=mouvements.filter(function(m){return m.id!==id;});sauverTout();$('stockPhysique').dataset.manuel='';chargerFicheS();renderDepot();}
+function entrerStockAuto(p,u,q,pu,motif){var s=stocks.find(function(x){return x.produit.toLowerCase()===p.toLowerCase()&&!x.archive;});if(!s){s={id:Date.now()+Math.random(),produit:p,unite:u,archive:false};stocks.push(s);stockInitialData[s.id]={qte:0,date:new Date().toISOString().slice(0,10)};}mouvements.push({id:Date.now()+Math.random(),stockId:s.id,date:new Date().toISOString().slice(0,10),type:'entree',qte:q,motif:motif});sauverTout();}
+function ouvrirModalNouveauProduit(){$('modalContent').innerHTML='<h3>➕ Nouveau produit</h3><label>Désignation *</label><input id="npNom"><label>Unité</label><select id="npUnite"><option>Pièce</option><option>Sac</option><option>Kg</option><option>m³</option><option>Litre</option><option>Barre</option></select><label>Stock initial</label><input type="number" id="npInitial" value="0"><div style="margin-top:12px;display:flex;gap:6px;"><button class="btn vert" onclick="validerNP()">Créer</button><button class="btn gris" onclick="fermerModal()">Annuler</button></div>';$('modal').classList.add('active');}
+function validerNP(){var nom=$('npNom').value.trim();if(!nom)return;var id=Date.now();stocks.push({id:id,produit:nom,unite:$('npUnite').value,archive:false});stockInitialData[id]={qte:parseFloat($('npInitial').value)||0,date:new Date().toISOString().slice(0,10)};sauverTout();fermerModal();remplirSelectProduit();$('selectProduit').value=id;chargerFicheS();renderDepot();}
+function supprimerProduit(){var sid=parseInt($('selectProduit').value),s=stocks.find(function(x){return x.id===sid;});if(s&&confirm('Archiver '+s.produit+' ?')){s.archive=true;sauverTout();remplirSelectProduit();chargerFicheS();}}
+function ajouterProduitDepot(){var nom=$('sNomInit').value.trim();if(!nom){msg('msgSP','Nom requis',false);return;}var id=Date.now();stocks.push({id:id,produit:nom,unite:$('sUniteInit').value,archive:false});stockInitialData[id]={qte:parseFloat($('sInitialInit').value)||0,date:$('sDateInit').value||new Date().toISOString().slice(0,10)};sauverTout();$('sNomInit').value='';renderDepot();remplirSelectProduit();}
+function renderDepot(){var tb=$('corpsDepot');tb.innerHTML='';stocks.filter(function(s){return !s.archive;}).forEach(function(s){var ini=stockInitialData[s.id]||{qte:0},e=0,so=0;mouvements.filter(function(m){return m.stockId===s.id;}).forEach(function(m){if(m.type==='entree')e+=m.qte;else so+=m.qte;});var act=(Number(ini.qte)||0)+e-so;tb.innerHTML+='<tr><td>'+s.produit+'</td><td>'+s.unite+'</td><td>'+fmt(ini.qte)+'</td><td>'+fmt(e)+'</td><td>'+fmt(so)+'</td><td><b>'+fmt(act)+'</b></td><td>'+(act>0?'<span class="badge ok">OK</span>':'<span class="badge impaye">Épuisé</span>')+'</td><td><button class="btn small bleu" onclick="voirFicheS('+s.id+')">👁️</button></td></tr>';});}
+function voirFicheS(id){remplirSelectProduit();$('selectProduit').value=id;afficherPageS('fiche');chargerFicheS();}
+function afficherRapportS(){var h='<table class="liste"><thead><tr><th>Produit</th><th>Stock actuel</th></tr></thead><tbody>';stocks.filter(function(s){return !s.archive;}).forEach(function(s){var ini=stockInitialData[s.id]||{qte:0},e=0,so=0;mouvements.filter(function(m){return m.stockId===s.id;}).forEach(function(m){if(m.type==='entree')e+=m.qte;else so+=m.qte;});h+='<tr><td>'+s.produit+'</td><td><b>'+fmt((Number(ini.qte)||0)+e-so)+'</b></td></tr>';});$('zoneRapportS').innerHTML=h+'</tbody></table>';}
+function envoyerWhatsAppS(){var s=stocks.find(function(x){return x.id===parseInt($('selectProduit').value);});if(s)window.open('https://wa.me/?text='+encodeURIComponent('*Stock '+s.produit+'* - Reste: '+$('sTotalReste').textContent),'_blank');}
+function envoyerRapportWhatsAppS(){window.open('https://wa.me/?text='+encodeURIComponent($('zoneRapportS').innerText),'_blank');}
+function exporterWordS(){var b=new Blob(['\ufeff',$('zoneFicheS').outerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fiche_stock.doc';a.click();}
+function exporterRapportWordS(){var b=new Blob(['\ufeff',$('zoneRapportS').innerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rapport_stock.doc';a.click();}
+function sauvegarderObservationS(){var sid=parseInt($('selectProduit').value);if(sid){obsS[sid]=$('sObservation').value;sauverTout();alert('Sauvegardé ✅');}}
+function fermerModal(){$('modal').classList.remove('active');}
 $('modal').addEventListener('click',function(e){if(e.target===this)fermerModal();});
-function msg(id,texte,ok){ var el=$(id); el.textContent=texte; el.className='msg '+(ok===false?'err':'ok'); setTimeout(function(){el.className='msg';},3000); }
+function msg(id,texte,ok){var el=$(id);el.textContent=texte;el.className='msg '+(ok===false?'err':'ok');setTimeout(function(){el.className='msg';},3000);}
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE = 'chantier-v3';
+const CACHE = 'chantier-v5';
 const FICHIERS = [
   './',
   './index.html',
@@ -8,7 +8,6 @@ const FICHIERS = [
 ];
 
 self.addEventListener('install', function(e) {
-  console.log('SW install');
   e.waitUntil(
     caches.open(CACHE).then(function(cache) {
       return cache.addAll(FICHIERS);
@@ -18,7 +17,6 @@ self.addEventListener('install', function(e) {
 });
 
 self.addEventListener('activate', function(e) {
-  console.log('SW activate');
   e.waitUntil(
     caches.keys().then(function(keys) {
       return Promise.all(

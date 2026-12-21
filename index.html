@@ -315,7 +315,7 @@
   <div class="splash-title">CHANTIER</div>
   <div class="splash-sub">GESTION DE CHANTIER · BTP</div>
   <div class="splash-loader"><div class="splash-loader-bar"></div></div>
-  <div class="splash-version">Version 1.4.0</div>
+  <div class="splash-version">Version 1.5.0</div>
 </div>
 
 <div id="login-screen" class="hidden">
@@ -673,6 +673,7 @@
     <button onclick="allerSection('journaliers')">👷 Journaliers</button>
     <button onclick="allerSection('fournisseurs')">🚚 Fournisseurs</button>
     <button onclick="allerSection('stock')">📦 Stock Dépôt</button>
+    <button onclick="ouvrirOptionsImpressionDepuisDrawer()">🖨️ Options d'impression / PDF</button>
     <hr class="drawer-sep">
     <button onclick="ouvrirModalArchives()">🗄️ Archives</button>
     <button onclick="ouvrirModalTutoriel()">📖 Tutoriel</button>
@@ -788,6 +789,10 @@ function validerEtImprimerPDF() {
   appliquerOptionsImpression();
   fermerModal();
   setTimeout(function(){ window.print(); }, 150);
+}
+function ouvrirOptionsImpressionDepuisDrawer() {
+  fermerMenuDrawer();
+  setTimeout(function(){ ouvrirOptionsImpressionPDF(); }, 150);
 }
 
 /* ============ STOCKAGE & IMPORTATION DES SCEAUX (PAYÉ CASH & MAISON) ============ */
@@ -1033,7 +1038,7 @@ function ouvrirModalArchives(){fermerMenuDrawer();var jA=journaliers.filter(func
 function restaurerJ(id){var x=journaliers.find(function(i){return i.id===id;});if(x){x.archive=false;sauverTout();remplirSelectJournalier();renderListe();ouvrirModalArchives();}}
 function restaurerF(id){var x=fournisseurs.find(function(i){return i.id===id;});if(x){x.archive=false;sauverTout();remplirSelectFournisseur();renderListeF();ouvrirModalArchives();}}
 function restaurerS(id){var x=stocks.find(function(i){return i.id===id;});if(x){x.archive=false;sauverTout();remplirSelectProduit();renderDepot();ouvrirModalArchives();}}
-function ouvrirModalTutoriel(){fermerMenuDrawer();$('modalContent').innerHTML='<h3>📖 Tutoriel</h3><p style="font-size:12px;line-height:1.6;">• <b>Sceaux :</b> Importez vos propres images PNG/JPG pour <b>PAYÉ CASH</b> et <b>SCEAU MAISON</b> (stockées dans le navigateur).<br>• <b>Bouton œil :</b> Affiche ou masque vos mots de passe.<br>• <b>Impression PDF :</b> 24 polices et taille jusqu\'à 24 px.</p><button class="btn vert full" style="margin-top:12px;" onclick="fermerModal()">OK</button>';$('modal').classList.add('active');}
+function ouvrirModalTutoriel(){fermerMenuDrawer();$('modalContent').innerHTML='<h3>📖 Tutoriel</h3><p style="font-size:12px;line-height:1.6;">• <b>Sceaux :</b> Importez vos propres images PNG/JPG pour <b>PAYÉ CASH</b> et <b>SCEAU MAISON</b> (stockées dans le navigateur).<br>• <b>Bouton œil :</b> Affiche ou masque vos mots de passe.<br>• <b>Impression PDF :</b> 24 polices et taille jusqu\'à 24 px, accessible aussi depuis le menu Hamburger.</p><button class="btn vert full" style="margin-top:12px;" onclick="fermerModal()">OK</button>';$('modal').classList.add('active');}
 function exporterSauvegardeJSON(){fermerMenuDrawer();var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf('ch_')===0||k===CLE_PASS||k.indexOf('chantier_sceau')===0))d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='chantier_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();}
 
 /* ============ ACOMPTES ============ */

@@ -102,8 +102,8 @@
   /* ============ MODE CONTRASTE / SOMBRE ============ */
   body.dark-mode { background:#121826;color:#e5e7eb; }
   body.dark-mode .container { background:#121826; }
-  body.dark-mode .form-box, body.dark-mode .modal-content, body.dark-mode .print-options-box, body.dark-mode .stamps-toolbar { background:#1f2937;color:#f3f4f6;border-color:#374151; }
-  body.dark-mode .form-box h3, body.dark-mode .modal-content h3, body.dark-mode .print-options-box h4, body.dark-mode .stamps-toolbar h4 { color:#f6ad55; }
+  body.dark-mode .form-box, body.dark-mode .modal-content, body.dark-mode .print-options-box, body.dark-mode .stamps-toolbar, body.dark-mode .company-toolbar { background:#1f2937;color:#f3f4f6;border-color:#374151; }
+  body.dark-mode .form-box h3, body.dark-mode .modal-content h3, body.dark-mode .print-options-box h4, body.dark-mode .stamps-toolbar h4, body.dark-mode .company-toolbar h4 { color:#f6ad55; }
   body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background:#111827 !important;color:#f9fafb !important;border-color:#4b5563 !important; }
   body.dark-mode table.liste tr:nth-child(even) { background:#1f2937; }
   body.dark-mode table.liste td { border-color:#374151;color:#e5e7eb; }
@@ -130,6 +130,30 @@
   .app-section.active { display:block; }
   .page { display:none; }
   .page.active { display:block; }
+
+  /* ============ EN-TÊTE ENTREPRISE ============ */
+  .company-toolbar {
+    margin-bottom:10px;padding:10px 12px;background:#eff6ff;border:2px solid #1e3a5f;border-radius:6px;
+  }
+  .company-toolbar h4 { font-size:12px;color:#1e3a5f;margin-bottom:8px; }
+  .company-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;align-items:center; }
+  .company-grid input { padding:6px 8px;border:1px solid #93c5fd;border-radius:4px;font-size:12px;width:100%; }
+  .company-logo-box { display:flex;align-items:center;gap:6px;flex-wrap:wrap; }
+  .company-logo-thumb { width:40px;height:40px;object-fit:contain;border:1px solid #cbd5e0;border-radius:4px;background:#fff;padding:2px; }
+
+  .entete-entreprise {
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:10px 14px;border:3px solid #000;border-bottom:none;
+    background:#f8fafc;color:#0f172a;
+  }
+  .entete-entreprise-left { display:flex;align-items:center;gap:12px; }
+  .entete-entreprise-logo { max-width:74px;max-height:64px;object-fit:contain;border-radius:4px;background:#fff;padding:2px;border:1px solid #cbd5e0; }
+  .entete-entreprise-nom { font-size:18px;font-weight:900;color:#0f1e3d;letter-spacing:.5px;text-transform:uppercase; }
+  .entete-entreprise-sub { font-size:12px;color:#334155;font-weight:bold;margin-top:2px; }
+  .entete-entreprise-meta { text-align:right;font-size:11px;line-height:1.45;color:#1e293b;font-weight:bold; }
+  body.dark-mode .entete-entreprise { background:#1e293b;color:#f1f5f9;border-color:#000; }
+  body.dark-mode .entete-entreprise-nom { color:#f6ad55; }
+  body.dark-mode .entete-entreprise-sub, body.dark-mode .entete-entreprise-meta { color:#e2e8f0; }
 
   /* ============ SCEAUX (PAYÉ CASH & MAISON) + IMPORTATION ============ */
   .stamps-toolbar {
@@ -302,9 +326,9 @@
 
   @media print {
     body { background:#fff;padding:0;font-family:var(--print-font) !important;font-size:var(--print-size) !important; }
-    .no-print, .menu-principal, .sous-menu, .form-box, .actions-bar, .search-bar, .print-options-box, .stamps-toolbar { display:none !important; }
+    .no-print, .menu-principal, .sous-menu, .form-box, .actions-bar, .search-bar, .print-options-box, .stamps-toolbar, .company-toolbar { display:none !important; }
     .fiche-zone, .fiche-zone td, .fiche-zone th { font-family:var(--print-font) !important;font-size:var(--print-size) !important; }
-    .sceau.actif { print-color-adjust:exact;-webkit-print-color-adjust:exact; }
+    .entete-entreprise, .sceau.actif { print-color-adjust:exact;-webkit-print-color-adjust:exact; }
   }
 </style>
 </head>
@@ -315,7 +339,7 @@
   <div class="splash-title">CHANTIER</div>
   <div class="splash-sub">GESTION DE CHANTIER · BTP</div>
   <div class="splash-loader"><div class="splash-loader-bar"></div></div>
-  <div class="splash-version">Version 1.5.0</div>
+  <div class="splash-version">Version 1.6.0</div>
 </div>
 
 <div id="login-screen" class="hidden">
@@ -362,6 +386,23 @@
       </select>
     </div>
     <button class="btn-logout" onclick="deconnecter()" title="Déconnexion">🔓</button>
+  </div>
+
+  <!-- EN-TÊTE ENTREPRISE PERSONNALISABLE -->
+  <div class="company-toolbar no-print" id="companyToolbar">
+    <h4>🏢 En-tête de l'entreprise (affiché sur fiches, relevés, rapports & PDF)</h4>
+    <div class="company-grid">
+      <input type="text" id="empNom" placeholder="Nom de l'entreprise" oninput="sauverEntreprise()">
+      <input type="text" id="empSousTitre" placeholder="Activités / Sous-titre" oninput="sauverEntreprise()">
+      <input type="text" id="empTel" placeholder="Téléphone(s)" oninput="sauverEntreprise()">
+      <input type="text" id="empAdresse" placeholder="Adresse / Ville" oninput="sauverEntreprise()">
+      <div class="company-logo-box">
+        <input type="file" id="importLogoEmp" accept="image/*" style="display:none;" onchange="importerLogoEntreprise(this)">
+        <button type="button" class="btn bleu small" onclick="$('importLogoEmp').click()">🖼️ Logo</button>
+        <img id="previewLogoEmp" class="company-logo-thumb" style="display:none;" alt="Logo entreprise">
+        <button type="button" class="btn rouge small" id="delLogoEmp" style="display:none;" onclick="supprimerLogoEntreprise()" title="Supprimer logo">✕</button>
+      </div>
+    </div>
   </div>
 
   <!-- SCEAUX PAYÉ CASH & MAISON AVEC IMPORTATION & STOCKAGE PERMANENT -->
@@ -673,6 +714,7 @@
     <button onclick="allerSection('journaliers')">👷 Journaliers</button>
     <button onclick="allerSection('fournisseurs')">🚚 Fournisseurs</button>
     <button onclick="allerSection('stock')">📦 Stock Dépôt</button>
+    <button onclick="ouvrirEnTeteDepuisDrawer()">🏢 En-tête entreprise</button>
     <button onclick="ouvrirOptionsImpressionDepuisDrawer()">🖨️ Options d'impression / PDF</button>
     <hr class="drawer-sep">
     <button onclick="ouvrirModalArchives()">🗄️ Archives</button>
@@ -690,6 +732,88 @@
 <div class="modal" id="modal"><div class="modal-content" id="modalContent"></div></div>
 
 <script>
+/* ============ EN-TÊTE ENTREPRISE PERSONNALISABLE ============ */
+var entrepriseData = {
+  nom: localStorage.getItem('chantier_emp_nom') || 'CHANTIER BTP',
+  sousTitre: localStorage.getItem('chantier_emp_sub') || 'Gestion de chantier · Pointage & Stock',
+  tel: localStorage.getItem('chantier_emp_tel') || '',
+  adresse: localStorage.getItem('chantier_emp_addr') || '',
+  logo: localStorage.getItem('chantier_emp_logo') || ''
+};
+
+function initEntreprise() {
+  if ($('empNom')) $('empNom').value = entrepriseData.nom;
+  if ($('empSousTitre')) $('empSousTitre').value = entrepriseData.sousTitre;
+  if ($('empTel')) $('empTel').value = entrepriseData.tel;
+  if ($('empAdresse')) $('empAdresse').value = entrepriseData.adresse;
+  rendreEnTeteEntreprise();
+}
+function sauverEntreprise() {
+  entrepriseData.nom = ($('empNom') ? $('empNom').value : entrepriseData.nom).trim() || 'CHANTIER BTP';
+  entrepriseData.sousTitre = ($('empSousTitre') ? $('empSousTitre').value : entrepriseData.sousTitre).trim();
+  entrepriseData.tel = ($('empTel') ? $('empTel').value : entrepriseData.tel).trim();
+  entrepriseData.adresse = ($('empAdresse') ? $('empAdresse').value : entrepriseData.adresse).trim();
+  localStorage.setItem('chantier_emp_nom', entrepriseData.nom);
+  localStorage.setItem('chantier_emp_sub', entrepriseData.sousTitre);
+  localStorage.setItem('chantier_emp_tel', entrepriseData.tel);
+  localStorage.setItem('chantier_emp_addr', entrepriseData.adresse);
+  rendreEnTeteEntreprise();
+}
+function importerLogoEntreprise(inputEl) {
+  var file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    entrepriseData.logo = e.target.result;
+    localStorage.setItem('chantier_emp_logo', entrepriseData.logo);
+    rendreEnTeteEntreprise();
+    inputEl.value = '';
+  };
+  reader.readAsDataURL(file);
+}
+function supprimerLogoEntreprise() {
+  entrepriseData.logo = '';
+  localStorage.removeItem('chantier_emp_logo');
+  rendreEnTeteEntreprise();
+}
+function ouvrirEnTeteDepuisDrawer() {
+  fermerMenuDrawer();
+  var box = $('companyToolbar');
+  if (box) {
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if ($('empNom')) $('empNom').focus();
+  }
+}
+function rendreEnTeteEntreprise() {
+  if ($('previewLogoEmp')) {
+    $('previewLogoEmp').src = entrepriseData.logo;
+    $('previewLogoEmp').style.display = entrepriseData.logo ? 'inline-block' : 'none';
+    $('delLogoEmp').style.display = entrepriseData.logo ? 'inline-block' : 'none';
+  }
+  var metaLines = [];
+  if (entrepriseData.tel) metaLines.push('📞 ' + entrepriseData.tel);
+  if (entrepriseData.adresse) metaLines.push('📍 ' + entrepriseData.adresse);
+  var html =
+    '<div class="entete-entreprise-left">' +
+      (entrepriseData.logo ? '<img src="' + entrepriseData.logo + '" class="entete-entreprise-logo" alt="Logo">' : '') +
+      '<div>' +
+        '<div class="entete-entreprise-nom">' + entrepriseData.nom + '</div>' +
+        (entrepriseData.sousTitre ? '<div class="entete-entreprise-sub">' + entrepriseData.sousTitre + '</div>' : '') +
+      '</div>' +
+    '</div>' +
+    '<div class="entete-entreprise-meta">' + (metaLines.join('<br>') || '&nbsp;') + '</div>';
+
+  document.querySelectorAll('.fiche-zone').forEach(function(zone) {
+    var existing = zone.querySelector('.entete-entreprise');
+    if (!existing) {
+      existing = document.createElement('div');
+      existing.className = 'entete-entreprise';
+      zone.insertBefore(existing, zone.firstChild);
+    }
+    existing.innerHTML = html;
+  });
+}
+
 /* ============ BOUTON ŒIL (AFFICHER / MASQUER MOT DE PASSE) ============ */
 function toggleEye(inputId, btn) {
   var inp = $(inputId);
@@ -765,7 +889,7 @@ function resetOptionsImpression() {
   localStorage.setItem('chantier_print_size', '13');
   initOptionsImpression();
 }
-function imprimerAvecOptions() { appliquerOptionsImpression(); window.print(); }
+function imprimerAvecOptions() { appliquerOptionsImpression(); rendreEnTeteEntreprise(); window.print(); }
 function ouvrirOptionsImpressionPDF() {
   var idx = parseInt(localStorage.getItem('chantier_print_font_idx') || '0', 10);
   var size = Math.min(24, Math.max(10, parseInt(localStorage.getItem('chantier_print_size') || '13', 10)));
@@ -787,6 +911,7 @@ function validerEtImprimerPDF() {
   $('printFontSelect').value = $('mPrintFont').value;
   $('printSizeRange').value = $('mPrintSize').value;
   appliquerOptionsImpression();
+  rendreEnTeteEntreprise();
   fermerModal();
   setTimeout(function(){ window.print(); }, 150);
 }
@@ -948,6 +1073,7 @@ function reinitialiserMotDePasse(){
 
 window.addEventListener('load', function(){
   if(localStorage.getItem('chantier_dark_mode')==='1') document.body.classList.add('dark-mode');
+  initEntreprise();
   initOptionsImpression();
   initSceaux();
   setTimeout(function(){
@@ -965,6 +1091,7 @@ function initApp(){
   remplirSelectJournalier(); remplirSelectReleve(); remplirSelectFournisseur(); remplirSelectReleveF(); remplirSelectProduit();
   $('pMois').value = new Date().getMonth(); $('pAnnee').value = new Date().getFullYear();
   $('fDate').value = new Date().toISOString().slice(0,10); $('mDate').value = new Date().toISOString().slice(0,10); $('sDateInit').value = new Date().toISOString().slice(0,10);
+  initEntreprise();
   chargerFiche(); chargerFicheF(); chargerFicheS(); renderDepot(); initSignatureF(); initOptionsImpression(); initSceaux();
 }
 
@@ -1028,18 +1155,18 @@ document.addEventListener('touchstart',function(e){touchStartX=e.touches[0].clie
 document.addEventListener('touchmove',function(e){touchCurrentX=e.touches[0].clientX;},{passive:true});
 document.addEventListener('touchend',function(){var d=touchCurrentX-touchStartX,o=$('sideDrawer').classList.contains('open');if(!o&&touchStartX<35&&d>60)ouvrirMenuDrawer();if(o&&d<-60)fermerMenuDrawer();},{passive:true});
 
-function afficherApp(n){document.querySelectorAll('.app-section').forEach(function(s){s.classList.remove('active');});document.querySelectorAll('.menu-principal > button').forEach(function(b){if(!b.classList.contains('btn-logout'))b.classList.remove('active');});if(n==='journaliers'){$('appJournaliers').classList.add('active');$('btnMenuJournaliers').classList.add('active');}if(n==='fournisseurs'){$('appFournisseurs').classList.add('active');$('btnMenuFournisseurs').classList.add('active');remplirSelectFournisseur();chargerFicheF();initSignatureF();}if(n==='stock'){$('appStock').classList.add('active');$('btnMenuStock').classList.add('active');remplirSelectProduit();chargerFicheS();renderDepot();}rendreSceaux();}
-function afficherPageJ(n){document.querySelectorAll('#appJournaliers .page').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('#appJournaliers .sous-menu button').forEach(function(b){b.classList.remove('active');});$('j-page'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');$('j-nav'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');if(n==='liste')renderListe();if(n==='releve'){remplirSelectReleve();afficherReleve();}}
-function afficherPageF(n){document.querySelectorAll('#appFournisseurs .page').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('#appFournisseurs .sous-menu button').forEach(function(b){b.classList.remove('active');});$('f-page'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');$('f-nav'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');if(n==='fiche')initSignatureF();if(n==='liste')renderListeF();if(n==='releve'){remplirSelectReleveF();afficherReleveF();}}
-function afficherPageS(n){document.querySelectorAll('#appStock .page').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('#appStock .sous-menu button').forEach(function(b){b.classList.remove('active');});$('s-page'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');$('s-nav'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');if(n==='depot')renderDepot();}
+function afficherApp(n){document.querySelectorAll('.app-section').forEach(function(s){s.classList.remove('active');});document.querySelectorAll('.menu-principal > button').forEach(function(b){if(!b.classList.contains('btn-logout'))b.classList.remove('active');});if(n==='journaliers'){$('appJournaliers').classList.add('active');$('btnMenuJournaliers').classList.add('active');}if(n==='fournisseurs'){$('appFournisseurs').classList.add('active');$('btnMenuFournisseurs').classList.add('active');remplirSelectFournisseur();chargerFicheF();initSignatureF();}if(n==='stock'){$('appStock').classList.add('active');$('btnMenuStock').classList.add('active');remplirSelectProduit();chargerFicheS();renderDepot();}rendreEnTeteEntreprise();rendreSceaux();}
+function afficherPageJ(n){document.querySelectorAll('#appJournaliers .page').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('#appJournaliers .sous-menu button').forEach(function(b){b.classList.remove('active');});$('j-page'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');$('j-nav'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');if(n==='liste')renderListe();if(n==='releve'){remplirSelectReleve();afficherReleve();}rendreEnTeteEntreprise();}
+function afficherPageF(n){document.querySelectorAll('#appFournisseurs .page').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('#appFournisseurs .sous-menu button').forEach(function(b){b.classList.remove('active');});$('f-page'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');$('f-nav'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');if(n==='fiche')initSignatureF();if(n==='liste')renderListeF();if(n==='releve'){remplirSelectReleveF();afficherReleveF();}rendreEnTeteEntreprise();}
+function afficherPageS(n){document.querySelectorAll('#appStock .page').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('#appStock .sous-menu button').forEach(function(b){b.classList.remove('active');});$('s-page'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');$('s-nav'+n.charAt(0).toUpperCase()+n.slice(1)).classList.add('active');if(n==='depot')renderDepot();rendreEnTeteEntreprise();}
 
 /* ============ MODALS TIROIR ============ */
 function ouvrirModalArchives(){fermerMenuDrawer();var jA=journaliers.filter(function(j){return j.archive;}),fA=fournisseurs.filter(function(f){return f.archive;}),sA=stocks.filter(function(s){return s.archive;});var h='<h3>🗄️ Archives</h3><h4>👷 Journaliers ('+jA.length+')</h4>';jA.forEach(function(j){h+='<div class="acompte-ligne"><span>'+j.nom+'</span><button class="btn small vert" onclick="restaurerJ('+j.id+')">↩</button></div>';});h+='<h4>🚚 Fournisseurs ('+fA.length+')</h4>';fA.forEach(function(f){h+='<div class="acompte-ligne"><span>'+f.nom+'</span><button class="btn small vert" onclick="restaurerF('+f.id+')">↩</button></div>';});h+='<h4>📦 Stock ('+sA.length+')</h4>';sA.forEach(function(s){h+='<div class="acompte-ligne"><span>'+s.produit+'</span><button class="btn small vert" onclick="restaurerS('+s.id+')">↩</button></div>';});h+='<button class="btn gris full" style="margin-top:10px;" onclick="fermerModal()">Fermer</button>';$('modalContent').innerHTML=h;$('modal').classList.add('active');}
 function restaurerJ(id){var x=journaliers.find(function(i){return i.id===id;});if(x){x.archive=false;sauverTout();remplirSelectJournalier();renderListe();ouvrirModalArchives();}}
 function restaurerF(id){var x=fournisseurs.find(function(i){return i.id===id;});if(x){x.archive=false;sauverTout();remplirSelectFournisseur();renderListeF();ouvrirModalArchives();}}
 function restaurerS(id){var x=stocks.find(function(i){return i.id===id;});if(x){x.archive=false;sauverTout();remplirSelectProduit();renderDepot();ouvrirModalArchives();}}
-function ouvrirModalTutoriel(){fermerMenuDrawer();$('modalContent').innerHTML='<h3>📖 Tutoriel</h3><p style="font-size:12px;line-height:1.6;">• <b>Sceaux :</b> Importez vos propres images PNG/JPG pour <b>PAYÉ CASH</b> et <b>SCEAU MAISON</b> (stockées dans le navigateur).<br>• <b>Bouton œil :</b> Affiche ou masque vos mots de passe.<br>• <b>Impression PDF :</b> 24 polices et taille jusqu\'à 24 px, accessible aussi depuis le menu Hamburger.</p><button class="btn vert full" style="margin-top:12px;" onclick="fermerModal()">OK</button>';$('modal').classList.add('active');}
-function exporterSauvegardeJSON(){fermerMenuDrawer();var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf('ch_')===0||k===CLE_PASS||k.indexOf('chantier_sceau')===0))d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='chantier_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();}
+function ouvrirModalTutoriel(){fermerMenuDrawer();$('modalContent').innerHTML='<h3>📖 Tutoriel</h3><p style="font-size:12px;line-height:1.6;">• <b>En-tête entreprise :</b> Nom, sous-titre, téléphone, adresse et logo imprimables.<br>• <b>Sceaux :</b> Importez vos propres images PNG/JPG pour <b>PAYÉ CASH</b> et <b>SCEAU MAISON</b>.<br>• <b>Bouton œil :</b> Affiche ou masque vos mots de passe.<br>• <b>Impression PDF :</b> 24 polices et taille jusqu\'à 24 px.</p><button class="btn vert full" style="margin-top:12px;" onclick="fermerModal()">OK</button>';$('modal').classList.add('active');}
+function exporterSauvegardeJSON(){fermerMenuDrawer();var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf('ch_')===0||k===CLE_PASS||k.indexOf('chantier_sceau')===0||k.indexOf('chantier_emp')===0))d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='chantier_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();}
 
 /* ============ ACOMPTES ============ */
 var sigCanvasA=null, sigCtxA=null, sigDrawingA=false, sigHasDataA=false;
@@ -1080,7 +1207,7 @@ function filtrerSelect(){var q=$('rechercheFiche').value.toLowerCase().trim(),se
 function remplirSelectJournalier(){var sel=$('selectJournalier'),c=sel.value;sel.innerHTML='';var a=journaliers.filter(function(j){return !j.archive;});a.forEach(function(j){var o=document.createElement('option');o.value=j.id;o.textContent=j.nom+' — '+j.tache;sel.appendChild(o);});if(c&&a.some(function(j){return j.id==c;}))sel.value=c;else if(a[0])sel.value=a[0].id;}
 function remplirSelectReleve(){var sel=$('selectReleve'),c=sel.value;sel.innerHTML='';var a=journaliers.filter(function(j){return !j.archive;});a.forEach(function(j){var o=document.createElement('option');o.value=j.id;o.textContent=j.nom+' — '+j.tache;sel.appendChild(o);});if(c&&a.some(function(j){return j.id==c;}))sel.value=c;else if(a[0])sel.value=a[0].id;}
 function calculArrieres(jid,m,a){var cfg=configs[jid]||{montantJour:5000},arr=0,dm={};pointages.filter(function(p){return p.journalierId===jid;}).forEach(function(p){var pf=p.date.substring(0,7);dm[pf]=(dm[pf]||0)+p.valeur;});var pref=a+'-'+pad2(m+1);Object.keys(dm).forEach(function(pf){if(pf>=pref)return;var ac=acomptes.filter(function(x){return x.journalierId===jid&&x.date.substring(0,7)===pf;}).reduce(function(s,x){return s+x.montant;},0);var sol=dm[pf]*cfg.montantJour-ac;if(sol>0)arr+=sol;});return arr;}
-function chargerFiche(){var jid=parseInt($('selectJournalier').value),j=journaliers.find(function(x){return x.id===jid;});if(!j){$('infoNom').textContent='—';$('infoTache').textContent='—';$('theadPointage').innerHTML='';$('corpsPointage').innerHTML='';$('tfootPointage').innerHTML='';rendreSceaux();return;}$('infoNom').textContent=j.nom;$('infoTache').textContent=j.tache;var cfg=configs[jid]||{montantJour:5000};if(document.activeElement!==$('pMontantJour'))$('pMontantJour').value=cfg.montantJour;var mois=parseInt($('pMois').value),annee=parseInt($('pAnnee').value),nb=new Date(annee,mois+1,0).getDate(),nj=['D','L','M','M','J','V','S'];var th='<tr><th>JOURNALIER</th><th>TÂCHE</th>';for(var d=1;d<=nb;d++){var js=new Date(annee,mois,d).getDay();th+='<th class="'+(js===0||js===6?'weekend':'')+'">'+nj[js]+'<br>'+d+'</th>';}th+='<th>TOTAL</th><th>MONTANT</th><th>SOLDE</th></tr>';$('theadPointage').innerHTML=th;var tb='<tr><td class="nom-cell">'+j.nom+'</td><td class="tache-cell">'+j.tache+'</td>',totJ=0;for(var d=1;d<=nb;d++){var ds=annee+'-'+pad2(mois+1)+'-'+pad2(d);var p=pointages.find(function(x){return x.journalierId===jid&&x.date===ds;});var v=p?p.valeur:'';if(p)totJ+=p.valeur;tb+='<td><input type="number" step="0.5" min="0" max="1" value="'+v+'" onchange="setPointage(\''+ds+'\',this.value)"></td>';}var mj=parseFloat($('pMontantJour').value)||0,mont=totJ*mj,ac=acomptes.filter(function(a){return a.journalierId===jid&&a.date.substring(0,7)===annee+'-'+pad2(mois+1);}).reduce(function(s,a){return s+a.montant;},0),sol=mont-ac,arr=calculArrieres(jid,mois,annee);tb+='<td class="total-cell">'+fmt(totJ)+'</td><td class="montant-cell">'+fmt(mont)+'</td><td class="solde-cell">'+fmt(sol)+'</td></tr>';$('corpsPointage').innerHTML=tb;$('tfootPointage').innerHTML='<tr class="total"><td colspan="'+(nb+2)+'">TOTAL</td><td class="total-total">'+fmt(totJ)+'</td><td class="total-montant">'+fmt(mont)+'</td><td class="total-solde">'+fmt(sol)+'</td></tr>';$('resumeMontant').textContent=mt(mont);$('resumeAcompte').textContent=mt(ac);$('resumeSolde').textContent=mt(sol);$('resumeArrieres').textContent=mt(arr);$('resumeStatut').textContent=mt(arr+sol);$('observation').value=obsJ[jid]||'';rendreSceaux();}
+function chargerFiche(){var jid=parseInt($('selectJournalier').value),j=journaliers.find(function(x){return x.id===jid;});if(!j){$('infoNom').textContent='—';$('infoTache').textContent='—';$('theadPointage').innerHTML='';$('corpsPointage').innerHTML='';$('tfootPointage').innerHTML='';rendreEnTeteEntreprise();rendreSceaux();return;}$('infoNom').textContent=j.nom;$('infoTache').textContent=j.tache;var cfg=configs[jid]||{montantJour:5000};if(document.activeElement!==$('pMontantJour'))$('pMontantJour').value=cfg.montantJour;var mois=parseInt($('pMois').value),annee=parseInt($('pAnnee').value),nb=new Date(annee,mois+1,0).getDate(),nj=['D','L','M','M','J','V','S'];var th='<tr><th>JOURNALIER</th><th>TÂCHE</th>';for(var d=1;d<=nb;d++){var js=new Date(annee,mois,d).getDay();th+='<th class="'+(js===0||js===6?'weekend':'')+'">'+nj[js]+'<br>'+d+'</th>';}th+='<th>TOTAL</th><th>MONTANT</th><th>SOLDE</th></tr>';$('theadPointage').innerHTML=th;var tb='<tr><td class="nom-cell">'+j.nom+'</td><td class="tache-cell">'+j.tache+'</td>',totJ=0;for(var d=1;d<=nb;d++){var ds=annee+'-'+pad2(mois+1)+'-'+pad2(d);var p=pointages.find(function(x){return x.journalierId===jid&&x.date===ds;});var v=p?p.valeur:'';if(p)totJ+=p.valeur;tb+='<td><input type="number" step="0.5" min="0" max="1" value="'+v+'" onchange="setPointage(\''+ds+'\',this.value)"></td>';}var mj=parseFloat($('pMontantJour').value)||0,mont=totJ*mj,ac=acomptes.filter(function(a){return a.journalierId===jid&&a.date.substring(0,7)===annee+'-'+pad2(mois+1);}).reduce(function(s,a){return s+a.montant;},0),sol=mont-ac,arr=calculArrieres(jid,mois,annee);tb+='<td class="total-cell">'+fmt(totJ)+'</td><td class="montant-cell">'+fmt(mont)+'</td><td class="solde-cell">'+fmt(sol)+'</td></tr>';$('corpsPointage').innerHTML=tb;$('tfootPointage').innerHTML='<tr class="total"><td colspan="'+(nb+2)+'">TOTAL</td><td class="total-total">'+fmt(totJ)+'</td><td class="total-montant">'+fmt(mont)+'</td><td class="total-solde">'+fmt(sol)+'</td></tr>';$('resumeMontant').textContent=mt(mont);$('resumeAcompte').textContent=mt(ac);$('resumeSolde').textContent=mt(sol);$('resumeArrieres').textContent=mt(arr);$('resumeStatut').textContent=mt(arr+sol);$('observation').value=obsJ[jid]||'';rendreEnTeteEntreprise();rendreSceaux();}
 function setPointage(ds,val){var jid=parseInt($('selectJournalier').value),v=Math.max(0,Math.min(1,parseFloat(val)||0)),idx=pointages.findIndex(function(p){return p.journalierId===jid&&p.date===ds;});if(v===0){if(idx>=0)pointages.splice(idx,1);}else if(idx>=0)pointages[idx].valeur=v;else pointages.push({id:Date.now()+Math.random(),journalierId:jid,date:ds,valeur:v});sauverTout();chargerFiche();}
 function sauverMontantJour(){var jid=parseInt($('selectJournalier').value);configs[jid]={montantJour:parseFloat($('pMontantJour').value)||0};sauverTout();chargerFiche();msg('msgF','✅ Tarif enregistré',true);}
 function ouvrirModalNouveauJournalier(){$('modalContent').innerHTML='<h3>➕ Nouveau journalier</h3><label>Nom *</label><input id="njNom"><label>Tâche *</label><input id="njTache"><label>Téléphone</label><input id="njTel"><label>Tarif/jour</label><input type="number" id="njMontant" value="5000"><div style="margin-top:12px;display:flex;gap:6px;"><button class="btn vert" onclick="validerNJ()">Créer</button><button class="btn gris" onclick="fermerModal()">Annuler</button></div>';$('modal').classList.add('active');}
@@ -1089,17 +1216,17 @@ function supprimerJournalierFiche(){var jid=parseInt($('selectJournalier').value
 function ajouterJournalierListe(){var nom=$('pNom').value.trim(),tache=$('pTache').value.trim();if(!nom||!tache){msg('msgP','Nom et tâche requis',false);return;}var id=Date.now();journaliers.push({id:id,nom:nom,tache:tache,tel:$('pTel').value.trim(),archive:false});configs[id]={montantJour:parseFloat($('pMontantInit').value)||5000};sauverTout();$('pNom').value='';$('pTache').value='';$('pTel').value='';renderListe();remplirSelectJournalier();}
 function renderListe(){var tb=$('corpsListe');tb.innerHTML='';var q=($('rechercheListe').value||'').toLowerCase().trim(),pref=$('pAnnee').value+'-'+pad2(parseInt($('pMois').value)+1),m=parseInt($('pMois').value),a=parseInt($('pAnnee').value);journaliers.filter(function(j){return !j.archive&&(!q||j.nom.toLowerCase().indexOf(q)>=0||j.tache.toLowerCase().indexOf(q)>=0);}).forEach(function(j){var cfg=configs[j.id]||{montantJour:5000},jours=pointages.filter(function(p){return p.journalierId===j.id&&p.date.substring(0,7)===pref;}).reduce(function(s,p){return s+p.valeur;},0),mont=jours*cfg.montantJour,ac=acomptes.filter(function(x){return x.journalierId===j.id&&x.date.substring(0,7)===pref;}).reduce(function(s,x){return s+x.montant;},0),sol=mont-ac,arr=calculArrieres(j.id,m,a),td=arr+sol;tb.innerHTML+='<tr><td>'+j.nom+'</td><td>'+j.tache+'</td><td>'+(j.tel||'—')+'</td><td>'+mt(cfg.montantJour)+'</td><td>'+fmt(jours)+'</td><td>'+fmt(mont)+'</td><td>'+fmt(ac)+'</td><td>'+fmt(sol)+'</td><td>'+fmt(arr)+'</td><td><b>'+fmt(td)+'</b></td><td>'+(td<=0?'<span class="badge ok">OK</span>':'<span class="badge impaye">Dû</span>')+'</td><td><button class="btn small bleu" onclick="voirFicheJournalier('+j.id+')">👁️</button></td></tr>';});}
 function voirFicheJournalier(id){remplirSelectJournalier();$('selectJournalier').value=id;afficherPageJ('fiche');chargerFiche();}
-function afficherReleve(){var jid=parseInt($('selectReleve').value),j=journaliers.find(function(x){return x.id===jid;});if(!j)return;var mois=parseInt($('rMois').value),annee=parseInt($('rAnnee').value),nb=new Date(annee,mois+1,0).getDate(),cfg=configs[jid]||{montantJour:5000},h='<table class="liste"><thead><tr><th>Date</th><th>Pointage</th><th>Montant</th></tr></thead><tbody>';for(var d=1;d<=nb;d++){var ds=annee+'-'+pad2(mois+1)+'-'+pad2(d),p=pointages.find(function(x){return x.journalierId===jid&&x.date===ds;}),v=p?p.valeur:0;h+='<tr><td>'+pad2(d)+'/'+pad2(mois+1)+'/'+annee+'</td><td>'+v+'</td><td>'+mt(v*cfg.montantJour)+'</td></tr>';}$('zoneReleve').innerHTML=h+'</tbody></table>';}
-function afficherRapportJ(){var pref=$('pAnnee').value+'-'+pad2(parseInt($('pMois').value)+1),h='<table class="liste"><thead><tr><th>Nom</th><th>Jours</th><th>Montant</th></tr></thead><tbody>';journaliers.filter(function(j){return !j.archive;}).forEach(function(j){var cfg=configs[j.id]||{montantJour:5000},jours=pointages.filter(function(p){return p.journalierId===j.id&&p.date.substring(0,7)===pref;}).reduce(function(s,p){return s+p.valeur;},0);h+='<tr><td>'+j.nom+'</td><td>'+fmt(jours)+'</td><td>'+mt(jours*cfg.montantJour)+'</td></tr>';});$('zoneRapport').innerHTML=h+'</tbody></table>';}
-function envoyerWhatsAppJ(){var j=journaliers.find(function(x){return x.id===parseInt($('selectJournalier').value);});if(j)window.open('https://wa.me/?text='+encodeURIComponent('*Fiche '+j.nom+'* - Total: '+$('resumeStatut').textContent),'_blank');}
+function afficherReleve(){var jid=parseInt($('selectReleve').value),j=journaliers.find(function(x){return x.id===jid;});if(!j)return;var mois=parseInt($('rMois').value),annee=parseInt($('rAnnee').value),nb=new Date(annee,mois+1,0).getDate(),cfg=configs[jid]||{montantJour:5000},h='<table class="liste"><thead><tr><th>Date</th><th>Pointage</th><th>Montant</th></tr></thead><tbody>';for(var d=1;d<=nb;d++){var ds=annee+'-'+pad2(mois+1)+'-'+pad2(d),p=pointages.find(function(x){return x.journalierId===jid&&x.date===ds;}),v=p?p.valeur:0;h+='<tr><td>'+pad2(d)+'/'+pad2(mois+1)+'/'+annee+'</td><td>'+v+'</td><td>'+mt(v*cfg.montantJour)+'</td></tr>';}$('zoneReleve').innerHTML=h+'</tbody></table>';rendreEnTeteEntreprise();}
+function afficherRapportJ(){var pref=$('pAnnee').value+'-'+pad2(parseInt($('pMois').value)+1),h='<table class="liste"><thead><tr><th>Nom</th><th>Jours</th><th>Montant</th></tr></thead><tbody>';journaliers.filter(function(j){return !j.archive;}).forEach(function(j){var cfg=configs[j.id]||{montantJour:5000},jours=pointages.filter(function(p){return p.journalierId===j.id&&p.date.substring(0,7)===pref;}).reduce(function(s,p){return s+p.valeur;},0);h+='<tr><td>'+j.nom+'</td><td>'+fmt(jours)+'</td><td>'+mt(jours*cfg.montantJour)+'</td></tr>';});$('zoneRapport').innerHTML=h+'</tbody></table>';rendreEnTeteEntreprise();}
+function envoyerWhatsAppJ(){var j=journaliers.find(function(x){return x.id===parseInt($('selectJournalier').value);});if(j)window.open('https://wa.me/?text='+encodeURIComponent('*'+entrepriseData.nom+' - Fiche '+j.nom+'* - Total: '+$('resumeStatut').textContent),'_blank');}
 function envoyerRapportWhatsAppJ(){window.open('https://wa.me/?text='+encodeURIComponent($('zoneRapport').innerText),'_blank');}
-function exporterWordJ(){var b=new Blob(['\ufeff',$('zoneFiche').outerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fiche_journalier.doc';a.click();}
-function exporterRapportWordJ(){var b=new Blob(['\ufeff',$('zoneRapport').innerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rapport_journaliers.doc';a.click();}
+function exporterWordJ(){rendreEnTeteEntreprise();var b=new Blob(['\ufeff',$('zoneFiche').outerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fiche_journalier.doc';a.click();}
+function exporterRapportWordJ(){rendreEnTeteEntreprise();var b=new Blob(['\ufeff',$('zoneRapport').innerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rapport_journaliers.doc';a.click();}
 function sauvegarderObservation(){var jid=parseInt($('selectJournalier').value);if(jid){obsJ[jid]=$('observation').value;sauverTout();alert('Sauvegardé ✅');}}
 
 function remplirSelectFournisseur(){var sel=$('selectFournisseur'),c=sel.value;sel.innerHTML='';var a=fournisseurs.filter(function(f){return !f.archive;});a.forEach(function(f){var o=document.createElement('option');o.value=f.id;o.textContent=f.nom;sel.appendChild(o);});if(c&&a.some(function(f){return f.id==c;}))sel.value=c;else if(a[0])sel.value=a[0].id;}
 function remplirSelectReleveF(){var sel=$('selectReleveF'),c=sel.value;sel.innerHTML='';var a=fournisseurs.filter(function(f){return !f.archive;});a.forEach(function(f){var o=document.createElement('option');o.value=f.id;o.textContent=f.nom;sel.appendChild(o);});if(c&&a.some(function(f){return f.id==c;}))sel.value=c;else if(a[0])sel.value=a[0].id;}
-function chargerFicheF(){var fid=parseInt($('selectFournisseur').value),f=fournisseurs.find(function(x){return x.id===fid;});if(!f){$('infoFNom').textContent='—';$('infoFTel').textContent='—';$('corpsFournitures').innerHTML='';rendreSceaux();return;}$('infoFNom').textContent=f.nom;$('infoFTel').textContent=f.tel||'—';var fs=fournitures.filter(function(x){return x.fournisseurId===fid;}),tT=0,tA=0,tS=0,h='';fs.forEach(function(x){var t=x.qte*x.pu,s=t-x.acompte;tT+=t;tA+=x.acompte;tS+=s;h+='<tr><td>'+formaterDate(x.date)+'</td><td>'+x.produit+'</td><td>'+x.unite+'</td><td>'+fmt(x.qte)+'</td><td>'+fmt(x.pu)+'</td><td class="col-total">'+fmt(t)+'</td><td class="col-acompte">'+fmt(x.acompte)+'</td><td class="col-solde">'+fmt(s)+'</td><td>'+(x.signature?'<img src="'+x.signature+'" class="sig-thumb">':'—')+'</td><td><button class="btn small rouge" onclick="supprimerFourniture('+x.id+')">🗑️</button></td></tr>';});$('corpsFournitures').innerHTML=h;$('fTotalTotal').textContent=fmt(tT);$('fTotalAcompte').textContent=fmt(tA);$('fTotalSolde').textContent=fmt(tS);$('fResumeTotal').textContent=mt(tT);$('fResumeAcompte').textContent=mt(tA);$('fResumeSolde').textContent=mt(tS);$('fObservation').value=obsF[fid]||'';rendreSceaux();}
+function chargerFicheF(){var fid=parseInt($('selectFournisseur').value),f=fournisseurs.find(function(x){return x.id===fid;});if(!f){$('infoFNom').textContent='—';$('infoFTel').textContent='—';$('corpsFournitures').innerHTML='';rendreEnTeteEntreprise();rendreSceaux();return;}$('infoFNom').textContent=f.nom;$('infoFTel').textContent=f.tel||'—';var fs=fournitures.filter(function(x){return x.fournisseurId===fid;}),tT=0,tA=0,tS=0,h='';fs.forEach(function(x){var t=x.qte*x.pu,s=t-x.acompte;tT+=t;tA+=x.acompte;tS+=s;h+='<tr><td>'+formaterDate(x.date)+'</td><td>'+x.produit+'</td><td>'+x.unite+'</td><td>'+fmt(x.qte)+'</td><td>'+fmt(x.pu)+'</td><td class="col-total">'+fmt(t)+'</td><td class="col-acompte">'+fmt(x.acompte)+'</td><td class="col-solde">'+fmt(s)+'</td><td>'+(x.signature?'<img src="'+x.signature+'" class="sig-thumb">':'—')+'</td><td><button class="btn small rouge" onclick="supprimerFourniture('+x.id+')">🗑️</button></td></tr>';});$('corpsFournitures').innerHTML=h;$('fTotalTotal').textContent=fmt(tT);$('fTotalAcompte').textContent=fmt(tA);$('fTotalSolde').textContent=fmt(tS);$('fResumeTotal').textContent=mt(tT);$('fResumeAcompte').textContent=mt(tA);$('fResumeSolde').textContent=mt(tS);$('fObservation').value=obsF[fid]||'';rendreEnTeteEntreprise();rendreSceaux();}
 function ajouterFourniture(){var fid=parseInt($('selectFournisseur').value),f=fournisseurs.find(function(x){return x.id===fid;}),p=$('fProduit').value.trim(),u=$('fUnite').value,q=parseFloat($('fQte').value)||0,pu=parseFloat($('fPU').value)||0,ac=parseFloat($('fAcompte').value)||0;if(!f||!p||q<=0||pu<=0){msg('msgFF','Champs invalides',false);return;}fournitures.push({id:Date.now(),fournisseurId:fid,date:$('fDate').value,produit:p,unite:u,qte:q,pu:pu,acompte:ac,signature:obtenirSignatureF()});entrerStockAuto(p,u,q,pu,'Fournisseur '+f.nom);sauverTout();$('fProduit').value='';$('fQte').value=1;$('fPU').value=0;$('fAcompte').value=0;effacerSignatureF();msg('msgFF','✅ Ajouté',true);chargerFicheF();renderListeF();}
 function supprimerFourniture(id){fournitures=fournitures.filter(function(x){return x.id!==id;});sauverTout();chargerFicheF();renderListeF();}
 function ouvrirModalNouveauFournisseur(){$('modalContent').innerHTML='<h3>➕ Nouveau fournisseur</h3><label>Nom *</label><input id="nfNom"><label>Téléphone</label><input id="nfTel"><div style="margin-top:12px;display:flex;gap:6px;"><button class="btn vert" onclick="validerNF()">Créer</button><button class="btn gris" onclick="fermerModal()">Annuler</button></div>';$('modal').classList.add('active');}
@@ -1108,16 +1235,16 @@ function supprimerFournisseurFiche(){var fid=parseInt($('selectFournisseur').val
 function ajouterFournisseurListe(){var nom=$('fNomInit').value.trim();if(!nom){msg('msgFP','Nom requis',false);return;}fournisseurs.push({id:Date.now(),nom:nom,tel:$('fTelInit').value.trim(),archive:false});sauverTout();$('fNomInit').value='';$('fTelInit').value='';renderListeF();remplirSelectFournisseur();}
 function renderListeF(){var tb=$('corpsListeF');tb.innerHTML='';fournisseurs.filter(function(f){return !f.archive;}).forEach(function(f){var fs=fournitures.filter(function(x){return x.fournisseurId===f.id;}),t=0,a=0;fs.forEach(function(x){t+=x.qte*x.pu;a+=x.acompte;});tb.innerHTML+='<tr><td>'+f.nom+'</td><td>'+(f.tel||'—')+'</td><td>'+fs.length+'</td><td>'+fmt(t)+'</td><td>'+fmt(a)+'</td><td><b>'+fmt(t-a)+'</b></td><td>'+(t-a<=0&&t>0?'<span class="badge ok">Payé</span>':'<span class="badge impaye">Dû</span>')+'</td><td><button class="btn small bleu" onclick="voirFicheFournisseur('+f.id+')">👁️</button></td></tr>';});}
 function voirFicheFournisseur(id){$('selectFournisseur').value=id;afficherPageF('fiche');chargerFicheF();}
-function afficherReleveF(){var fid=parseInt($('selectReleveF').value),f=fournisseurs.find(function(x){return x.id===fid;});if(!f)return;var pref=$('rAnneeF').value+'-'+pad2(parseInt($('rMoisF').value)+1),fs=fournitures.filter(function(x){return x.fournisseurId===fid&&x.date.substring(0,7)===pref;}),h='<table class="liste"><thead><tr><th>Date</th><th>Produit</th><th>Total</th><th>Solde</th></tr></thead><tbody>';fs.forEach(function(x){var t=x.qte*x.pu;h+='<tr><td>'+formaterDate(x.date)+'</td><td>'+x.produit+'</td><td>'+mt(t)+'</td><td>'+mt(t-x.acompte)+'</td></tr>';});$('zoneReleveF').innerHTML=h+'</tbody></table>';}
-function afficherRapportF(){var h='<table class="liste"><thead><tr><th>Fournisseur</th><th>Achats</th><th>Solde</th></tr></thead><tbody>';fournisseurs.filter(function(f){return !f.archive;}).forEach(function(f){var fs=fournitures.filter(function(x){return x.fournisseurId===f.id;}),t=0,a=0;fs.forEach(function(x){t+=x.qte*x.pu;a+=x.acompte;});h+='<tr><td>'+f.nom+'</td><td>'+mt(t)+'</td><td>'+mt(t-a)+'</td></tr>';});$('zoneRapportF').innerHTML=h+'</tbody></table>';}
-function envoyerWhatsAppF(){var f=fournisseurs.find(function(x){return x.id===parseInt($('selectFournisseur').value);});if(f)window.open('https://wa.me/?text='+encodeURIComponent('*Fournisseur '+f.nom+'* - Solde: '+$('fResumeSolde').textContent),'_blank');}
+function afficherReleveF(){var fid=parseInt($('selectReleveF').value),f=fournisseurs.find(function(x){return x.id===fid;});if(!f)return;var pref=$('rAnneeF').value+'-'+pad2(parseInt($('rMoisF').value)+1),fs=fournitures.filter(function(x){return x.fournisseurId===fid&&x.date.substring(0,7)===pref;}),h='<table class="liste"><thead><tr><th>Date</th><th>Produit</th><th>Total</th><th>Solde</th></tr></thead><tbody>';fs.forEach(function(x){var t=x.qte*x.pu;h+='<tr><td>'+formaterDate(x.date)+'</td><td>'+x.produit+'</td><td>'+mt(t)+'</td><td>'+mt(t-x.acompte)+'</td></tr>';});$('zoneReleveF').innerHTML=h+'</tbody></table>';rendreEnTeteEntreprise();}
+function afficherRapportF(){var h='<table class="liste"><thead><tr><th>Fournisseur</th><th>Achats</th><th>Solde</th></tr></thead><tbody>';fournisseurs.filter(function(f){return !f.archive;}).forEach(function(f){var fs=fournitures.filter(function(x){return x.fournisseurId===f.id;}),t=0,a=0;fs.forEach(function(x){t+=x.qte*x.pu;a+=x.acompte;});h+='<tr><td>'+f.nom+'</td><td>'+mt(t)+'</td><td>'+mt(t-a)+'</td></tr>';});$('zoneRapportF').innerHTML=h+'</tbody></table>';rendreEnTeteEntreprise();}
+function envoyerWhatsAppF(){var f=fournisseurs.find(function(x){return x.id===parseInt($('selectFournisseur').value);});if(f)window.open('https://wa.me/?text='+encodeURIComponent('*'+entrepriseData.nom+' - Fournisseur '+f.nom+'* - Solde: '+$('fResumeSolde').textContent),'_blank');}
 function envoyerRapportWhatsAppF(){window.open('https://wa.me/?text='+encodeURIComponent($('zoneRapportF').innerText),'_blank');}
-function exporterWordF(){var b=new Blob(['\ufeff',$('zoneFicheF').outerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fiche_fournisseur.doc';a.click();}
-function exporterRapportWordF(){var b=new Blob(['\ufeff',$('zoneRapportF').innerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rapport_fournisseurs.doc';a.click();}
+function exporterWordF(){rendreEnTeteEntreprise();var b=new Blob(['\ufeff',$('zoneFicheF').outerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fiche_fournisseur.doc';a.click();}
+function exporterRapportWordF(){rendreEnTeteEntreprise();var b=new Blob(['\ufeff',$('zoneRapportF').innerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rapport_fournisseurs.doc';a.click();}
 function sauvegarderObservationF(){var fid=parseInt($('selectFournisseur').value);if(fid){obsF[fid]=$('fObservation').value;sauverTout();alert('Sauvegardé ✅');}}
 
 function remplirSelectProduit(){var sel=$('selectProduit'),c=sel.value;sel.innerHTML='';var a=stocks.filter(function(s){return !s.archive;});a.forEach(function(s){var o=document.createElement('option');o.value=s.id;o.textContent=s.produit+' ('+(s.unite||'')+')';sel.appendChild(o);});if(c&&a.some(function(s){return s.id==c;}))sel.value=c;else if(a[0])sel.value=a[0].id;}
-function chargerFicheS(){var sid=parseInt($('selectProduit').value),s=stocks.find(function(x){return x.id===sid;});if(!s){$('infoSNomLabel').textContent='—';$('corpsMvts').innerHTML='';rendreSceaux();return;}$('infoSNomLabel').textContent=s.produit;var ini=stockInitialData[sid]||{qte:0,date:''};$('stockInitial').textContent=fmt(ini.qte);$('dateInitiale').textContent=ini.date?formaterDate(ini.date):'—';var mvts=mouvements.filter(function(m){return m.stockId===sid;}),cum=Number(ini.qte)||0,tE=0,tS=0,h='';mvts.forEach(function(m){if(m.type==='entree'){cum+=m.qte;tE+=m.qte;}else{cum-=m.qte;tS+=m.qte;}h+='<tr><td>'+formaterDate(m.date)+'</td><td class="col-entree">'+(m.type==='entree'?fmt(m.qte):'')+'</td><td class="col-sortie">'+(m.type==='sortie'?fmt(m.qte):'')+'</td><td class="col-reste">'+fmt(cum)+'</td><td>'+(m.motif||'')+'</td><td><button class="btn small rouge" onclick="supprimerMouvement('+m.id+')">🗑️</button></td></tr>';});$('corpsMvts').innerHTML=h;$('sTotalEntrees').textContent=fmt(tE);$('sTotalSorties').textContent=fmt(tS);$('sTotalReste').textContent=fmt(cum);$('stockTheorique').textContent=fmt(cum);if(!$('stockPhysique').dataset.manuel)$('stockPhysique').value=cum;calculerEcart();$('sObservation').value=obsS[sid]||'';rendreSceaux();}
+function chargerFicheS(){var sid=parseInt($('selectProduit').value),s=stocks.find(function(x){return x.id===sid;});if(!s){$('infoSNomLabel').textContent='—';$('corpsMvts').innerHTML='';rendreEnTeteEntreprise();rendreSceaux();return;}$('infoSNomLabel').textContent=s.produit;var ini=stockInitialData[sid]||{qte:0,date:''};$('stockInitial').textContent=fmt(ini.qte);$('dateInitiale').textContent=ini.date?formaterDate(ini.date):'—';var mvts=mouvements.filter(function(m){return m.stockId===sid;}),cum=Number(ini.qte)||0,tE=0,tS=0,h='';mvts.forEach(function(m){if(m.type==='entree'){cum+=m.qte;tE+=m.qte;}else{cum-=m.qte;tS+=m.qte;}h+='<tr><td>'+formaterDate(m.date)+'</td><td class="col-entree">'+(m.type==='entree'?fmt(m.qte):'')+'</td><td class="col-sortie">'+(m.type==='sortie'?fmt(m.qte):'')+'</td><td class="col-reste">'+fmt(cum)+'</td><td>'+(m.motif||'')+'</td><td><button class="btn small rouge" onclick="supprimerMouvement('+m.id+')">🗑️</button></td></tr>';});$('corpsMvts').innerHTML=h;$('sTotalEntrees').textContent=fmt(tE);$('sTotalSorties').textContent=fmt(tS);$('sTotalReste').textContent=fmt(cum);$('stockTheorique').textContent=fmt(cum);if(!$('stockPhysique').dataset.manuel)$('stockPhysique').value=cum;calculerEcart();$('sObservation').value=obsS[sid]||'';rendreEnTeteEntreprise();rendreSceaux();}
 function calculerEcart(){$('ecart').textContent=fmt((parseFloat($('stockPhysique').value)||0)-(parseFloat($('stockTheorique').textContent)||0));}
 function ajouterMouvement(){var sid=parseInt($('selectProduit').value),q=parseFloat($('mQte').value)||0;if(!sid||q<=0){msg('msgM','Invalide',false);return;}mouvements.push({id:Date.now(),stockId:sid,date:$('mDate').value,type:$('mType').value,qte:q,motif:$('mMotif').value.trim()});sauverTout();$('stockPhysique').dataset.manuel='';chargerFicheS();renderDepot();}
 function supprimerMouvement(id){if(!confirm('Supprimer ?'))return;mouvements=mouvements.filter(function(m){return m.id!==id;});sauverTout();$('stockPhysique').dataset.manuel='';chargerFicheS();renderDepot();}
@@ -1128,11 +1255,11 @@ function supprimerProduit(){var sid=parseInt($('selectProduit').value),s=stocks.
 function ajouterProduitDepot(){var nom=$('sNomInit').value.trim();if(!nom){msg('msgSP','Nom requis',false);return;}var id=Date.now();stocks.push({id:id,produit:nom,unite:$('sUniteInit').value,archive:false});stockInitialData[id]={qte:parseFloat($('sInitialInit').value)||0,date:$('sDateInit').value||new Date().toISOString().slice(0,10)};sauverTout();$('sNomInit').value='';renderDepot();remplirSelectProduit();}
 function renderDepot(){var tb=$('corpsDepot');tb.innerHTML='';stocks.filter(function(s){return !s.archive;}).forEach(function(s){var ini=stockInitialData[s.id]||{qte:0},e=0,so=0;mouvements.filter(function(m){return m.stockId===s.id;}).forEach(function(m){if(m.type==='entree')e+=m.qte;else so+=m.qte;});var act=(Number(ini.qte)||0)+e-so;tb.innerHTML+='<tr><td>'+s.produit+'</td><td>'+s.unite+'</td><td>'+fmt(ini.qte)+'</td><td>'+fmt(e)+'</td><td>'+fmt(so)+'</td><td><b>'+fmt(act)+'</b></td><td>'+(act>0?'<span class="badge ok">OK</span>':'<span class="badge impaye">Épuisé</span>')+'</td><td><button class="btn small bleu" onclick="voirFicheS('+s.id+')">👁️</button></td></tr>';});}
 function voirFicheS(id){remplirSelectProduit();$('selectProduit').value=id;afficherPageS('fiche');chargerFicheS();}
-function afficherRapportS(){var h='<table class="liste"><thead><tr><th>Produit</th><th>Stock actuel</th></tr></thead><tbody>';stocks.filter(function(s){return !s.archive;}).forEach(function(s){var ini=stockInitialData[s.id]||{qte:0},e=0,so=0;mouvements.filter(function(m){return m.stockId===s.id;}).forEach(function(m){if(m.type==='entree')e+=m.qte;else so+=m.qte;});h+='<tr><td>'+s.produit+'</td><td><b>'+fmt((Number(ini.qte)||0)+e-so)+'</b></td></tr>';});$('zoneRapportS').innerHTML=h+'</tbody></table>';}
-function envoyerWhatsAppS(){var s=stocks.find(function(x){return x.id===parseInt($('selectProduit').value);});if(s)window.open('https://wa.me/?text='+encodeURIComponent('*Stock '+s.produit+'* - Reste: '+$('sTotalReste').textContent),'_blank');}
+function afficherRapportS(){var h='<table class="liste"><thead><tr><th>Produit</th><th>Stock actuel</th></tr></thead><tbody>';stocks.filter(function(s){return !s.archive;}).forEach(function(s){var ini=stockInitialData[s.id]||{qte:0},e=0,so=0;mouvements.filter(function(m){return m.stockId===s.id;}).forEach(function(m){if(m.type==='entree')e+=m.qte;else so+=m.qte;});h+='<tr><td>'+s.produit+'</td><td><b>'+fmt((Number(ini.qte)||0)+e-so)+'</b></td></tr>';});$('zoneRapportS').innerHTML=h+'</tbody></table>';rendreEnTeteEntreprise();}
+function envoyerWhatsAppS(){var s=stocks.find(function(x){return x.id===parseInt($('selectProduit').value);});if(s)window.open('https://wa.me/?text='+encodeURIComponent('*'+entrepriseData.nom+' - Stock '+s.produit+'* - Reste: '+$('sTotalReste').textContent),'_blank');}
 function envoyerRapportWhatsAppS(){window.open('https://wa.me/?text='+encodeURIComponent($('zoneRapportS').innerText),'_blank');}
-function exporterWordS(){var b=new Blob(['\ufeff',$('zoneFicheS').outerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fiche_stock.doc';a.click();}
-function exporterRapportWordS(){var b=new Blob(['\ufeff',$('zoneRapportS').innerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rapport_stock.doc';a.click();}
+function exporterWordS(){rendreEnTeteEntreprise();var b=new Blob(['\ufeff',$('zoneFicheS').outerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fiche_stock.doc';a.click();}
+function exporterRapportWordS(){rendreEnTeteEntreprise();var b=new Blob(['\ufeff',$('zoneRapportS').innerHTML],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rapport_stock.doc';a.click();}
 function sauvegarderObservationS(){var sid=parseInt($('selectProduit').value);if(sid){obsS[sid]=$('sObservation').value;sauverTout();alert('Sauvegardé ✅');}}
 function fermerModal(){$('modal').classList.remove('active');}
 $('modal').addEventListener('click',function(e){if(e.target===this)fermerModal();});

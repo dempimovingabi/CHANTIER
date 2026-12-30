@@ -1,4 +1,4 @@
-const CACHE = 'chantier-v8';
+const CACHE = 'chantier-v9';
 const FICHIERS = [
   './',
   './index.html',
